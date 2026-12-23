@@ -1,0 +1,293 @@
+let calorieChart;
+let maxWeight = 70;
+
+// Функція для рендерингу графіку калорій
+function renderCalorieChart(consumed, remaining) {
+  const ctx = document.getElementById('calorieChart').getContext('2d');
+  if (calorieChart) calorieChart.destroy();
+
+  calorieChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Спожито', 'Залишилось'],
+      datasets: [{
+        data: [consumed, remaining],
+        backgroundColor: ['#4caf50', '#eeeeee']
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+
+// Завантаження даних калорій
+function loadCaloriesDataForDate(dateKey) {
+  const savedData = localStorage.getItem(`caloriesData-${dateKey}`);
+  if (savedData) {
+    const { consumed, norm } = JSON.parse(savedData);
+    const remaining = Math.max(norm - consumed, 0);
+    renderCalorieChart(consumed, remaining);
+  } else {
+    renderCalorieChart(0, 0);
+  }
+}
+
+// Дані для графіку ваги
+let currentWeightData = [];
+let targetWeightData = [];
+let weightDates = [];
+
+// Завантаження даних ваги з localStorage
+// Завантаження даних ваги з localStorage
+// Завантаження даних ваги з localStorage
+function loadWeightData() {
+  const savedWeightData = localStorage.getItem('weightData');
+  if (savedWeightData) {
+    const data = JSON.parse(savedWeightData);
+    currentWeightData = data.currentWeightData || [];
+    weightDates = data.weightDates || [];
+    
+    // Завжди перевіряємо, чи є цільова вага
+    if (data.targetWeightData && data.targetWeightData.length > 0) {
+      targetWeightData = data.targetWeightData;
+    } else {
+      // Якщо немає, додаємо за замовчуванням (50) для кожної дати
+      targetWeightData = Array(currentWeightData.length).fill(50);
+    }
+    
+    sortDataByDate(); // Сортуємо дані за датою
+  } else {
+    // Стартові дані, якщо localStorage пустий
+    currentWeightData = [64, 58, 55, 50];
+    targetWeightData = [50, 50, 50, 50]; // Цільова вага завжди присутня
+    weightDates = ['16.04.25', '23.04.25', '30.04.25', '06.05.25'];
+    saveWeightData(); // Зберігаємо стартові дані
+  }
+}
+
+
+// Збереження даних ваги в localStorage
+function saveWeightData() {
+  const data = {
+    currentWeightData,
+    targetWeightData,
+    weightDates
+  };
+  localStorage.setItem('weightData', JSON.stringify(data));
+}
+
+// Сортування даних за датою (від старіших до новіших)
+function sortDataByDate() {
+  // Перетворюємо дати у формат, який можна порівняти (YYYY-MM-DD)
+  const dateObjects = weightDates.map((date, index) => {
+    const [day, month, year] = date.split('.');
+    return {
+      date: new Date(`20${year}-${month}-${day}`),
+      weight: currentWeightData[index],
+      target: targetWeightData[index]
+    };
+  });
+
+  // Сортуємо за датою (від старіших до новіших)
+  dateObjects.sort((a, b) => a.date - b.date);
+
+  // Оновлюємо масиви даних
+  weightDates = dateObjects.map(obj => {
+    const day = String(obj.date.getDate()).padStart(2, '0');
+    const month = String(obj.date.getMonth() + 1).padStart(2, '0');
+    const year = String(obj.date.getFullYear()).slice(-2);
+    return `${day}.${month}.${year}`;
+  });
+  currentWeightData = dateObjects.map(obj => obj.weight);
+  targetWeightData = dateObjects.map(obj => obj.target);
+}
+
+// Обмеження до 8 останніх записів
+function trimDataToLast8() {
+  if (weightDates.length > 8) {
+    weightDates = weightDates.slice(-8);
+    currentWeightData = currentWeightData.slice(-8);
+    targetWeightData = targetWeightData.slice(-8);
+  }
+}
+
+// Оновлення графіку ваги
+// Оновлений графік ваги
+let weightChart;
+// Оновлення графіку ваги
+function renderWeightChart() {
+  const ctx = document.getElementById('weightChart').getContext('2d');
+  
+  if (weightChart) weightChart.destroy();
+  
+  // Переконуємось, що цільові значення мають таку ж довжину як основні дані
+  while (targetWeightData.length < currentWeightData.length) {
+    targetWeightData.push(targetWeightData.length > 0 ? targetWeightData[targetWeightData.length - 1] : 50);
+  }
+  
+  weightChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: weightDates,
+      datasets: [
+        {
+          label: 'Поточна вага',
+          data: currentWeightData,
+          backgroundColor: 'rgba(255, 99, 132, 0.2)',
+          borderColor: 'rgba(255, 99, 132, 1)',
+          borderWidth: 2,
+          fill: false,
+          tension: 0.1
+        },
+        {
+          label: 'Цільова вага',
+          data: targetWeightData,
+          borderColor: 'rgba(75, 192, 192, 1)',
+          borderWidth: 2,
+          borderDash: [5, 5],
+          fill: false,
+          pointBackgroundColor: 'rgba(75, 192, 192, 1)',
+          pointRadius: 3,
+          tension: 0.1
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: {
+        intersect: false,
+        mode: 'index'
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          min: Math.min(Math.min(...currentWeightData), Math.min(...targetWeightData)) - 5,
+          max: Math.max(Math.max(...currentWeightData), Math.max(...targetWeightData)) + 5,
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: {
+            usePointStyle: true,
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              let label = context.dataset.label || '';
+              if (label) {
+                label += ': ';
+              }
+              label += context.parsed.y.toFixed(1) + ' кг';
+              return label;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+// Перевірка на наявність дати
+function isDateAlreadyExists(date) {
+  const formattedDate = formatDate(date);
+  return weightDates.includes(formattedDate);
+}
+
+// Форматування дати у DD.MM.YY
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = String(date.getFullYear()).slice(-2);
+  return `${day}.${month}.${year}`;
+}
+
+// Оновлення запису ваги за датою
+function updateWeightEntry(date, newWeight) {
+  const formattedDate = formatDate(date);
+  const index = weightDates.indexOf(formattedDate);
+  
+  if (index !== -1) {
+    currentWeightData[index] = newWeight;
+    return true; // Оновлено існуючий запис
+  }
+  return false; // Дата не знайдена
+}
+
+// Додавання нової ваги
+// Оновлена функція додавання нової ваги
+function addNewWeightEntry(date, weight) {
+  const formattedDate = formatDate(date);
+  weightDates.push(formattedDate);
+  currentWeightData.push(weight);
+  
+  // Завжди додаємо цільову вагу (беремо останнє значення або 50 за замовчуванням)
+  const lastTarget = targetWeightData.length > 0 ? targetWeightData[targetWeightData.length - 1] : 50;
+  targetWeightData.push(lastTarget);
+  
+  sortDataByDate();
+  trimDataToLast8();
+}
+
+
+// Ініціалізація сторінки
+document.addEventListener('DOMContentLoaded', () => {
+  const today = new Date().toISOString().split('T')[0];
+  loadCaloriesDataForDate(today);
+  loadWeightData();
+  renderWeightChart();
+  
+  // Встановлюємо сьогоднішню дату за замовчуванням
+  weightDateInput.value = today;
+});
+
+// Елементи DOM
+const openDialogBtn = document.getElementById('openDialogBtn');
+const closeDialogBtn = document.getElementById('closeDialogBtn');
+const weightDialog = document.getElementById('weightDialog');
+const saveWeightBtn = document.getElementById('saveWeightBtn');
+const weightValueInput = document.getElementById('weightValue');
+const weightDateInput = document.getElementById('weightDate');
+
+// Відкриття модального вікна
+openDialogBtn.addEventListener('click', () => {
+  weightDialog.style.display = 'flex';
+});
+
+// Закриття модального вікна
+closeDialogBtn.addEventListener('click', () => {
+  weightDialog.style.display = 'none';
+});
+
+// Збереження ваги
+saveWeightBtn.addEventListener('click', () => {
+  const weightValue = parseFloat(weightValueInput.value);
+  const weightDate = weightDateInput.value;
+
+  if (!isNaN(weightValue)) {
+    if (isDateAlreadyExists(weightDate)) {
+      // Якщо дата вже є – оновлюємо вагу
+      updateWeightEntry(weightDate, weightValue);
+    } else {
+      // Якщо дати немає – додаємо новий запис
+      addNewWeightEntry(weightDate, weightValue);
+    }
+
+    // Оновлюємо графік
+    renderWeightChart();
+    saveWeightData();
+
+    // Закриваємо модальне вікно
+    weightDialog.style.display = 'none';
+    weightValueInput.value = '';
+  } else {
+    alert('Будь ласка, введіть правильну вагу');
+  }
+});// Ініціалізація сторінки
+ 

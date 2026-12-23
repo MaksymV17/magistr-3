@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Рекомендації — SleepMetrics</title>
+
+    <link rel="icon" type="image/png" href="img/logo2.png">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/recommendations.css">
+
+    <script src="js/recommendations.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="sidebar-logo">
+            <img src="img/logo2.png" alt="SleepMetrics">
+            <span>SleepMetrics</span>
+        </a>
+
+        <div class="sidebar-label">ГОЛОВНЕ МЕНЮ</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>Огляд</span>
+            </a>
+
+            <a href="sleep-entry.html" class="nav-item">
+                <span>Щоденник сну</span>
+            </a>
+
+            <a href="calendar.html" class="nav-item">
+                <span>Календар сну</span>
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span>Аналітика</span>
+            </a>
+
+            <div class="sidebar-label sidebar-label-space">
+                ІНТЕЛЕКТУАЛЬНІ ФУНКЦІЇ
+            </div>
+
+            <a href="ai-assistant.html" class="nav-item">
+                <span>AI-помічник</span>
+            </a>
+
+            <a href="recommendations.html" class="nav-item active">
+                <span>Рекомендації</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-label">ОБЛІКОВИЙ ЗАПИС</div>
+
+            <a href="profile.html" class="nav-item">
+                <span>Мій профіль</span>
+            </a>
+
+            <button class="logout-button" id="logoutButton">
+                <span>Вийти з акаунту</span>
+            </button>
+
+        </div>
+
+        <div class="sidebar-version">
+            SleepMetrics · Version 1.0
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                Інтелектуальні функції
+                <span>/</span>
+                Рекомендації
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="user-avatar" id="userAvatar">S</div>
+
+                <button
+                    type="button"
+                    id="topLogoutBtn"
+                    class="top-logout-button">
+
+                    <span>Вийти</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content recommendations-page">
+
+            <section class="recommendations-heading">
+
+                <div class="recommendations-eyebrow">
+                    SLEEPMETRICS INTELLIGENCE
+                </div>
+
+                <h1>
+                    Персональні <span>рекомендації</span>
+                </h1>
+
+                <p>
+                    Інтелектуальний аналіз показників сну,
+                    виявлення тенденцій та індивідуальні поради
+                    на основі твоїх біометричних даних.
+                </p>
+
+            </section>
+
+
+             
+<section class="recommendations-toolbar">
+
+    <div class="toolbar-period-info">
+        <span class="toolbar-label">ПЕРІОД АНАЛІЗУ</span>
+        <strong id="analysisPeriodLabel">Останні 30 днів</strong>
+    </div>
+
+    <div class="toolbar-actions">
+
+        <div class="period-switch">
+            <button
+                type="button"
+                class="period-button active"
+                data-analysis-period="30"
+                aria-pressed="true">
+                30 днів
+            </button>
+
+            <button
+                type="button"
+                class="period-button"
+                data-analysis-period="7"
+                aria-pressed="false">
+                7 днів
+            </button>
+        </div>
+
+        <button
+            type="button"
+            class="recommendations-refresh"
+            id="refreshRecommendations">
+
+            <span id="refreshIcon">↻</span>
+            Оновити аналіз
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+            <div
+                class="recommendations-status"
+                id="recommendationsStatus"
+                hidden>
+            </div>
+
+
+            <section class="recommendations-summary">
+
+                <div class="summary-icon">✦</div>
+
+                <div>
+                    <span class="section-overline">
+                        ВИСНОВОК AI-АНАЛІЗУ
+                    </span>
+
+                    <h2>Загальна картина твого сну</h2>
+
+                    <p id="recommendationSummary">
+                        Аналізуємо твої показники...
+                    </p>
+                </div>
+
+            </section>
+
+
+            <section class="recommendations-stats">
+
+                <div class="recommendation-stat-card">
+                    <span>Записи за 30 днів</span>
+                    <strong id="statRecords">—</strong>
+                    <small>Записів у щоденнику</small>
+                </div>
+
+                <div class="recommendation-stat-card">
+                    <span>Тривалість сну</span>
+                    <strong id="statDuration">—</strong>
+                    <small id="statDurationPeriod">Середнє за 30 днів</small>
+                </div>
+
+                <div class="recommendation-stat-card">
+                    <span>Якість сну</span>
+                    <strong id="statQuality">—</strong>
+                    <small>Середня оцінка з 5</small>
+                </div>
+
+                <div class="recommendation-stat-card">
+                    <span>Пульс</span>
+                    <strong id="statHeartRate">—</strong>
+                    <small>Ударів за хвилину</small>
+                </div>
+
+            </section>
+
+
+            <section class="recommendations-section">
+
+                <div class="recommendations-section-heading">
+                    <div>
+                        <span class="section-overline">
+                            АНАЛІТИКА ЗДОРОВ'Я СНУ
+                        </span>
+                        <h2>Що потребує уваги</h2>
+                    </div>
+
+                    <span class="section-counter" id="attentionCount">
+                        0
+                    </span>
+                </div>
+
+                <div
+                    class="recommendations-grid"
+                    id="attentionContainer">
+
+                    <div class="recommendations-empty">
+                        Завантаження аналізу...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="recommendations-section">
+
+                <div class="recommendations-section-heading">
+                    <div>
+                        <span class="section-overline">
+                            PERSONAL AI ADVICE
+                        </span>
+                        <h2>Твої персональні рекомендації</h2>
+                    </div>
+
+                    <span class="section-counter" id="recommendationCount">
+                        0
+                    </span>
+                </div>
+
+                <div
+                    class="recommendations-grid"
+                    id="recommendationsContainer">
+
+                    <div class="recommendations-empty">
+                        Очікуємо результати AI...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="recommendations-section">
+
+                <div class="recommendations-section-heading">
+                    <div>
+                        <span class="section-overline">
+                            YOUR PROGRESS
+                        </span>
+                        <h2>Позитивні зміни</h2>
+                    </div>
+
+                    <span class="section-counter" id="positiveCount">
+                        0
+                    </span>
+                </div>
+
+                <div
+                    class="recommendations-grid"
+                    id="positiveContainer">
+
+                    <div class="recommendations-empty">
+                        Завантаження...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+
+                <span>
+                    © 2026 SleepMetrics. Усі права захищені.
+                </span>
+
+                <span>
+                    Твій сон — твій ресурс.
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<div class="dashboard-toast" id="dashboardToast"></div>
+
+</body>
+</html>

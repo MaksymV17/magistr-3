@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Щоденник сну — SleepMetrics</title>
+
+    <link rel="icon" type="image/png" href="img/logo2.png">
+
+    <!-- СПІЛЬНІ СТИЛІ ОСОБИСТОГО КАБІНЕТУ -->
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- СТИЛІ ФОРМИ ЩОДЕННИКА -->
+    <link rel="stylesheet" href="css/sleep-entry.css">
+
+    <script src="js/sleep-entry.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="sidebar-logo">
+            <img src="img/logo2.png" alt="SleepMetrics">
+            <span>SleepMetrics</span>
+        </a>
+
+        <div class="sidebar-label">ГОЛОВНЕ МЕНЮ</div>
+
+        <nav class="sidebar-nav">
+
+            <!-- ОГЛЯД -->
+            <a href="dashboard.html" class="nav-item">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="8" height="8" rx="2"/>
+                        <rect x="13" y="3" width="8" height="5" rx="2"/>
+                        <rect x="13" y="10" width="8" height="11" rx="2"/>
+                        <rect x="3" y="13" width="8" height="8" rx="2"/>
+                    </svg>
+                </span>
+
+                <span>Огляд</span>
+
+            </a>
+
+
+            <!-- ЩОДЕННИК СНУ -->
+            <a href="sleep-entry.html" class="nav-item active">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="17" rx="3"/>
+                        <path d="M7 2V6M17 2V6M3 10H21"/>
+                        <path d="M7 14H10M14 14H17"/>
+                    </svg>
+                </span>
+
+                <span>Щоденник сну</span>
+
+            </a>
+
+
+            <!-- КАЛЕНДАР СНУ -->
+            <a href="calendar.html" class="nav-item">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="17" rx="3"/>
+                        <path d="M7 2V6M17 2V6M3 10H21"/>
+                        <path d="M7 14H10M14 14H17"/>
+                    </svg>
+                </span>
+
+                <span>Календар сну</span>
+
+            </a>
+
+
+            <!-- АНАЛІТИКА -->
+            <a href="analytics.html" class="nav-item">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+                        <path d="M3 3V21H21"/>
+                        <path d="M7 14L11 10L15 13L21 5"/>
+                    </svg>
+                </span>
+
+                <span>Аналітика</span>
+
+            </a>
+
+
+            <div class="sidebar-label sidebar-label-space">
+                ІНТЕЛЕКТУАЛЬНІ ФУНКЦІЇ
+            </div>
+
+
+            <!-- AI-ПОМІЧНИК -->
+            <a href="ai-assistant.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5Z"/>
+                    </svg>
+                </span>
+                <span>AI-помічник</span>
+            </a>
+
+
+            <!-- РЕКОМЕНДАЦІЇ -->
+             <a href="recommendations.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L14.5 9L21 12L14.5 15L12 21L9.5 15L3 12L9.5 9Z"/>
+                        <path d="M18 2V6M16 4H20"/>
+                    </svg>
+                </span>
+                <span>Рекомендації</span>
+            </a>
+
+
+             
+
+
+        <!-- ОБЛІКОВИЙ ЗАПИС -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-label">
+                ОБЛІКОВИЙ ЗАПИС
+            </div>
+
+            <a href="#" class="nav-item" data-coming-soon>
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21C4 16.6 7.6 14 12 14C16.4 14 20 16.6 20 21"/>
+                    </svg>
+                </span>
+
+                <span>Мій профіль</span>
+
+            </a>
+
+
+            <button class="logout-button" id="logoutButton">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 17L15 12L10 7"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3H20V21H12"/>
+                    </svg>
+                </span>
+
+                <span>Вийти з акаунту</span>
+
+            </button>
+
+        </div>
+
+
+        <div class="sidebar-version">
+            SleepMetrics · Version 1.0
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <button type="button"
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    aria-label="Відкрити меню">
+                ☰
+            </button>
+
+
+            <div class="breadcrumb">
+
+                Особистий кабінет
+                <span>/</span>
+                Щоденник сну
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="user-avatar" id="userAvatar">
+                    S
+                </div>
+
+                <button type="button"
+                        id="topLogoutBtn"
+                        class="top-logout-button">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M10 17L15 12L10 7"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H12"/>
+
+                    </svg>
+
+                    <span>Вийти</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             PAGE CONTENT
+        ====================================== -->
+
+        <div class="page-content">
+
+            <!-- ЗАГОЛОВОК -->
+
+            <div class="page-heading">
+
+                <div class="eyebrow">
+                    <span></span>
+                    ПЕРСОНАЛЬНИЙ МОНІТОРИНГ
+                </div>
+
+                <h1>Щоденник <span>сну</span></h1>
+
+                <p>
+                    Записуй показники свого сну, відстежуй біометричні
+                    параметри та формуй власну історію відновлення.
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 ФОРМА ЩОДЕННИКА
+            ====================================== -->
+
+            <form id="sleepEntryForm">
+
+
+                <!-- 01. РОЗКЛАД СНУ -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">01</div>
+
+                        <div>
+                            <h2>Розклад сну</h2>
+                            <p>Основна інформація про нічний відпочинок</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="fields-grid">
+
+                        <div class="form-group">
+
+                            <label for="sleepDate">
+                                Дата засинання
+                            </label>
+
+                            <input
+                                type="date"
+                                id="sleepDate"
+                                name="sleepDate"
+                                required
+                            >
+
+                            <small>
+                                Дата, коли ти ліг / лягла спати
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="sleepStart">
+                                Час засинання
+                            </label>
+
+                            <input
+                                type="time"
+                                id="sleepStart"
+                                name="sleepStart"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="sleepEnd">
+                                Час пробудження
+                            </label>
+
+                            <input
+                                type="time"
+                                id="sleepEnd"
+                                name="sleepEnd"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="duration-card">
+
+                            <span>Тривалість сну</span>
+
+                            <strong id="durationValue">—</strong>
+
+                            <small>Розраховується автоматично</small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 02. БІОМЕТРИЧНІ ПОКАЗНИКИ -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">02</div>
+
+                        <div>
+                            <h2>Біометричні показники</h2>
+                            <p>Дані з пристроїв моніторингу або ручне введення</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="fields-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="heartRate">
+                                Частота серцевих скорочень
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    type="number"
+                                    id="heartRate"
+                                    min="20"
+                                    max="250"
+                                    step="1"
+                                    placeholder="Наприклад, 62"
+                                >
+
+                                <span>уд/хв</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="hrv">
+                                Варіабельність серцевого ритму (HRV)
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    type="number"
+                                    id="hrv"
+                                    min="0"
+                                    max="1000"
+                                    step="any"
+                                    placeholder="Наприклад, 45"
+                                >
+
+                                <span>мс</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="spo2">
+                                Насичення крові киснем (SpO₂)
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    type="number"
+                                    id="spo2"
+                                    min="50"
+                                    max="100"
+                                    step="any"
+                                    placeholder="Наприклад, 98"
+                                >
+
+                                <span>%</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="respiratoryRate">
+                                Частота дихання
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    type="number"
+                                    id="respiratoryRate"
+                                    min="1"
+                                    max="60"
+                                    step="any"
+                                    placeholder="Наприклад, 15"
+                                >
+
+                                <span>раз/хв</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-note">
+
+                        Заповнюй лише ті показники, які тобі відомі.
+                        Якщо даних немає, залишай поле порожнім.
+
+                    </div>
+
+                </section>
+
+
+                <!-- 03. ЯКІСТЬ СНУ -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">03</div>
+
+                        <div>
+                            <h2>Якість та особливості сну</h2>
+                            <p>Суб'єктивна оцінка та характеристики відпочинку</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="fields-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="sleepQuality">
+                                Оцінка якості сну
+                            </label>
+
+                            <select id="sleepQuality">
+
+                                <option value="">
+                                    Оберіть оцінку
+                                </option>
+
+                                <option value="1">1 — Дуже погана</option>
+                                <option value="2">2 — Погана</option>
+                                <option value="3">3 — Задовільна</option>
+                                <option value="4">4 — Хороша</option>
+                                <option value="5">5 — Відмінна</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="awakenings">
+                                Кількість нічних пробуджень
+                            </label>
+
+                            <input
+                                type="number"
+                                id="awakenings"
+                                min="0"
+                                max="30"
+                                step="1"
+                                placeholder="Наприклад, 2"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="stressLevel">
+                                Рівень стресу
+                            </label>
+
+                            <select id="stressLevel">
+
+                                <option value="">Оберіть рівень</option>
+
+                                <option value="1">1 — Мінімальний</option>
+                                <option value="2">2 — Низький</option>
+                                <option value="3">3 — Помірний</option>
+                                <option value="4">4 — Високий</option>
+                                <option value="5">5 — Дуже високий</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="daytimeSleepMinutes">
+                                Тривалість денного сну
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <input
+                                    type="number"
+                                    id="daytimeSleepMinutes"
+                                    min="0"
+                                    max="1440"
+                                    step="1"
+                                    placeholder="Наприклад, 30"
+                                >
+
+                                <span>хв</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 04. СПОСІБ ЖИТТЯ -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">04</div>
+
+                        <div>
+                            <h2>Спосіб життя</h2>
+                            <p>Фактори, які могли вплинути на якість сну</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="fields-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="caffeine">
+                                Вживання кофеїну перед сном
+                            </label>
+
+                            <select id="caffeine">
+
+                                <option value="">Не вказано</option>
+                                <option value="true">Так</option>
+                                <option value="false">Ні</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="physicalActivity">
+                                Фізична активність
+                            </label>
+
+                            <input
+                                type="text"
+                                id="physicalActivity"
+                                maxlength="150"
+                                placeholder="Наприклад, тренування, прогулянка"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 05. ПРИМІТКИ -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">05</div>
+
+                        <div>
+                            <h2>Додаткова інформація</h2>
+                            <p>Особисті спостереження та примітки</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="notes">Примітки</label>
+
+                        <textarea
+                            id="notes"
+                            rows="5"
+                            maxlength="2000"
+                            placeholder="Опиши самопочуття після пробудження, особливості сну або інші спостереження..."
+                        ></textarea>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ПОВІДОМЛЕННЯ -->
+
+                <div
+                    id="formMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+
+                <!-- КНОПКИ -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        id="clearFormBtn"
+                        class="reset-button">
+
+                        Очистити форму
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        id="saveSleepBtn"
+                        class="save-button">
+
+                        <span>Зберегти запис</span>
+
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- FOOTER -->
+
+            <footer class="page-footer">
+
+                © 2026 SleepMetrics. Усі права захищені.
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="dashboard-toast" id="dashboardToast">
+    Цей розділ буде доступний найближчим часом.
+</div>
+
+
+<!-- =====================================
+     ЛОГІКА СПІЛЬНОЇ ПАНЕЛІ
+====================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    let user = null;
+
+    try {
+
+        user = JSON.parse(
+            sessionStorage.getItem("sleepMetricsUser") || "null"
+        );
+
+    } catch (error) {
+
+        console.error("Помилка даних користувача:", error);
+
+    }
+
+
+    // ПОТОЧНА ДАТА
+
+    const currentDate = document.getElementById("currentDate");
+
+    if (currentDate) {
+
+        currentDate.textContent =
+            new Date().toLocaleDateString("uk-UA", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }) + " р.";
+
+    }
+
+
+    // АВАТАР КОРИСТУВАЧА
+
+    const userAvatar = document.getElementById("userAvatar");
+
+    if (userAvatar) {
+
+        const displayName =
+            user?.username ||
+            user?.name ||
+            user?.email ||
+            "S";
+
+        userAvatar.textContent =
+            String(displayName).trim().charAt(0).toUpperCase();
+
+    }
+
+
+    // МОБІЛЬНЕ МЕНЮ
+
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    const sidebar = document.getElementById("sidebar");
+
+    if (mobileMenu && sidebar) {
+
+        mobileMenu.addEventListener("click", () => {
+
+            sidebar.classList.toggle("open");
+
+        });
+
+    }
+
+
+    // ВИХІД З АКАУНТУ
+
+    function logout() {
+
+        sessionStorage.removeItem("sleepMetricsUser");
+
+        window.location.replace("login.html");
+
+    }
+
+    document.getElementById("topLogoutBtn")
+        ?.addEventListener("click", logout);
+
+    document.getElementById("logoutButton")
+        ?.addEventListener("click", logout);
+
+
+    // ПОВІДОМЛЕННЯ ПРО ЩЕ НЕ ДОСТУПНІ РОЗДІЛИ
+
+    const toast = document.getElementById("dashboardToast");
+
+    let toastTimeout;
+
+    function showToast(message) {
+
+        if (!toast) return;
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 2800);
+
+    }
+
+
+    document.querySelectorAll("[data-coming-soon]")
+        .forEach(item => {
+
+            item.addEventListener("click", event => {
+
+                event.preventDefault();
+
+                showToast(
+                    "Цей розділ буде доступний після наступного етапу розробки."
+                );
+
+                sidebar?.classList.remove("open");
+
+            });
+
+        });
+
+});
+
+</script>
+
+<script>
+(() => {
+    const sleepStart = document.getElementById("sleepStart");
+    const sleepEnd = document.getElementById("sleepEnd");
+    const durationValue = document.getElementById("durationValue");
+
+    if (!sleepStart || !sleepEnd || !durationValue) return;
+
+    function calculateDuration() {
+        if (!sleepStart.value || !sleepEnd.value) {
+            durationValue.textContent = "—";
+            return;
+        }
+
+        const toMinutes = (time) => {
+            const [hours, minutes] = time.split(":").map(Number);
+            return hours * 60 + minutes;
+        };
+
+        const start = toMinutes(sleepStart.value);
+        const end = toMinutes(sleepEnd.value);
+
+        let difference = end - start;
+
+        // Якщо сон переходить через північ
+        if (difference < 0) {
+            difference += 1440;
+        }
+
+        if (difference === 0) {
+            durationValue.textContent = "—";
+            return;
+        }
+
+        const hours = Math.floor(difference / 60);
+        const minutes = difference % 60;
+
+        durationValue.textContent =
+            `${hours} год ${String(minutes).padStart(2, "0")} хв`;
+    }
+
+    sleepStart.addEventListener("input", calculateDuration);
+    sleepStart.addEventListener("change", calculateDuration);
+
+    sleepEnd.addEventListener("input", calculateDuration);
+    sleepEnd.addEventListener("change", calculateDuration);
+
+    // Розрахунок одразу після завантаження сторінки
+    calculateDuration();
+})();
+</script>
+
+</body>
+</html>

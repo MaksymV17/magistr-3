@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Персональна аналітика сну — SleepMetrics">
+
+    <title>Аналітика — SleepMetrics</title>
+
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <link rel="stylesheet" href="css/analytics.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="js/analytics.js" defer></script>
+</head>
+
+<body class="analytics-page">
+
+<div class="dashboard-layout">
+
+    <!-- =================================
+         БОКОВЕ МЕНЮ
+    ================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="img/logo2.png" alt="SleepMetrics">
+
+            <span>SleepMetrics</span>
+
+        </a>
+
+
+        <nav class="sidebar-nav">
+
+            <!-- ГОЛОВНЕ МЕНЮ -->
+
+            <div class="nav-group">
+
+                <p class="nav-group-title">ГОЛОВНЕ МЕНЮ</p>
+
+                <a href="dashboard.html" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="3" width="8" height="8" rx="2"/>
+                            <rect x="13" y="3" width="8" height="5" rx="2"/>
+                            <rect x="13" y="10" width="8" height="11" rx="2"/>
+                            <rect x="3" y="13" width="8" height="8" rx="2"/>
+                        </svg>
+                    </span>
+
+                    <span>Огляд</span>
+
+                </a>
+
+
+                <a href="sleep-entry.html" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="4" width="18" height="17" rx="3"/>
+                            <path d="M7 2V6M17 2V6M3 10H21"/>
+                            <path d="M7 14H10M14 14H17"/>
+                        </svg>
+                    </span>
+
+                    <span>Щоденник сну</span>
+
+                </a>
+
+
+                <a href="calendar.html" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="4" width="18" height="17" rx="3"/>
+                            <path d="M7 2V6M17 2V6M3 10H21"/>
+                            <path d="M7 14H10M14 14H17"/>
+                        </svg>
+                    </span>
+
+                    <span>Календар сну</span>
+
+                </a>
+
+
+                <a href="analytics.html" class="nav-item active">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <path d="M3 3V21H21"/>
+                            <path d="M7 14L11 10L15 13L21 5"/>
+                        </svg>
+                    </span>
+
+                    <span>Аналітика</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- ІНТЕЛЕКТУАЛЬНІ ФУНКЦІЇ -->
+
+            <div class="nav-group">
+
+                <p class="nav-group-title">
+                    ІНТЕЛЕКТУАЛЬНІ ФУНКЦІЇ
+                </p>
+
+                <a href="ai-assistant.html" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/>
+                        </svg>
+                    </span>
+
+                    <span>AI-помічник</span>
+
+                </a>
+
+
+                  <a href="recommendations.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L14.5 9L21 12L14.5 15L12 21L9.5 15L3 12L9.5 9Z"/>
+                        <path d="M18 2V6M16 4H20"/>
+                    </svg>
+                </span>
+                <span>Рекомендації</span>
+            </a>
+
+
+                
+
+            </div>
+
+
+            <!-- ОБЛІКОВИЙ ЗАПИС -->
+
+            <div class="nav-group">
+
+                <p class="nav-group-title">ОБЛІКОВИЙ ЗАПИС</p>
+
+                <a href="profile.html" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21C4 16.5 7.5 14 12 14C16.5 14 20 16.5 20 21"/>
+                        </svg>
+                    </span>
+
+                    <span>Мій профіль</span>
+
+                </a>
+
+
+                <button type="button"
+                        class="nav-item nav-logout"
+                        id="sidebarLogoutBtn">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <path d="M10 17L15 12L10 7"/>
+                            <path d="M15 12H3"/>
+                            <path d="M12 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H12"/>
+                        </svg>
+                    </span>
+
+                    <span>Вийти з акаунту</span>
+
+                </button>
+
+            </div>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+            SleepMetrics · Version 1.0
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         ОСНОВНА ЧАСТИНА
+    ================================== -->
+
+    <div class="main-area">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu"
+                    aria-label="Відкрити меню">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+
+                <a href="dashboard.html">Особистий кабінет</a>
+
+                <span>/</span>
+
+                <span>Аналітика</span>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="user-avatar" id="userAvatar">
+                    S
+                </div>
+
+                <button type="button"
+                        id="topLogoutBtn"
+                        class="top-logout-button">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8">
+                        <path d="M10 17L15 12L10 7"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H12"/>
+                    </svg>
+
+                    <span>Вийти</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             КОНТЕНТ АНАЛІТИКИ
+        ================================== -->
+
+        <main class="analytics-content">
+
+
+            <!-- ЗАГОЛОВОК -->
+
+            <section class="analytics-heading">
+
+                <div class="eyebrow">
+                    <span></span>
+                    ПЕРСОНАЛЬНИЙ АНАЛІЗ
+                </div>
+
+                <h1>
+                    Аналітика <span>сну</span>
+                </h1>
+
+                <p>
+                    Відстежуй зміни показників свого сну,
+                    аналізуй динаміку та краще розумій
+                    особливості свого відновлення.
+                </p>
+
+            </section>
+
+            <!-- ВИБІР ПЕРІОДУ -->
+
+            <section class="period-section">
+
+                <div class="period-heading">
+
+                    <div>
+                        <h2>Загальна статистика</h2>
+
+                        <p id="periodDescription">
+                            Показники за останні 30 днів
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="period-buttons"
+                     id="periodButtons"
+                     role="group"
+                     aria-label="Період аналітики">
+
+                    <button type="button"
+                            class="period-button"
+                            data-period="7">
+                        7 днів
+                    </button>
+
+                    <button type="button"
+                            class="period-button active"
+                            data-period="30">
+                        30 днів
+                    </button>
+
+                    <button type="button"
+                            class="period-button"
+                            data-period="90">
+                        90 днів
+                    </button>
+
+                    <button type="button"
+                            class="period-button"
+                            data-period="all">
+                        Увесь час
+                    </button>
+
+                </div>
+
+            </section>
+<!-- ПОВІДОМЛЕННЯ -->
+
+            <div id="analyticsMessage"
+                 class="analytics-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+
+            <!-- ЗАВАНТАЖЕННЯ -->
+
+            <div id="analyticsLoading" class="analytics-loading">
+
+                <div class="loading-spinner"></div>
+
+                <p>Завантажуємо твою статистику...</p>
+
+            </div>
+
+
+            <!-- =================================
+                 АНАЛІТИКА
+            ================================== -->
+
+            <div id="analyticsContent" hidden>
+
+
+                <!-- ОСНОВНІ ПОКАЗНИКИ -->
+
+                <section class="statistics-section">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Твої показники</h2>
+                            <p>Основні характеристики сну за обраний період</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="statistics-grid">
+
+
+                        <!-- ТРИВАЛІСТЬ -->
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon purple">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M12 7V12L15 14"/>
+                                    </svg>
+                                </div>
+
+                                <span class="stat-unit">СОН</span>
+
+                            </div>
+
+                            <p class="stat-label">
+                                Середня тривалість сну
+                            </p>
+
+                            <div class="stat-value" id="avgSleepDuration">
+                                —
+                            </div>
+
+                            <p class="stat-description"
+                               id="avgSleepDurationHint">
+                                Очікуємо дані
+                            </p>
+
+                        </article>
+
+
+                        <!-- ЯКІСТЬ -->
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon pink">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8">
+                                        <path d="M20.8 4.6C18.7 2.5 15.3 2.5 13.2 4.6L12 5.8L10.8 4.6C8.7 2.5 5.3 2.5 3.2 4.6C1.1 6.7 1.1 10.1 3.2 12.2L12 21L20.8 12.2C22.9 10.1 22.9 6.7 20.8 4.6Z"/>
+                                    </svg>
+                                </div>
+
+                                <span class="stat-unit">ОЦІНКА</span>
+
+                            </div>
+
+                            <p class="stat-label">
+                                Середня якість сну
+                            </p>
+
+                            <div class="stat-value" id="avgSleepQuality">
+                                —
+                            </div>
+
+                            <p class="stat-description"
+                               id="avgSleepQualityHint">
+                                За шкалою від 1 до 5
+                            </p>
+
+                        </article>
+
+
+                        <!-- ПУЛЬС -->
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon blue">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8">
+                                        <path d="M2 12H6L9 5L14 19L17 12H22"/>
+                                    </svg>
+                                </div>
+
+                                <span class="stat-unit">BPM</span>
+
+                            </div>
+
+                            <p class="stat-label">
+                                Середній пульс
+                            </p>
+
+                            <div class="stat-value" id="avgHeartRate">
+                                —
+                            </div>
+
+                            <p class="stat-description"
+                               id="avgHeartRateHint">
+                                Немає вимірювань
+                            </p>
+
+                        </article>
+
+
+                        <!-- КІЛЬКІСТЬ ЗАПИСІВ -->
+
+                        <article class="stat-card">
+
+                            <div class="stat-card-top">
+
+                                <div class="stat-icon green">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8">
+                                        <rect x="3" y="4" width="18" height="17" rx="3"/>
+                                        <path d="M7 2V6M17 2V6M3 10H21"/>
+                                        <path d="M8 14H11M14 14H17"/>
+                                    </svg>
+                                </div>
+
+                                <span class="stat-unit">ЗАПИСИ</span>
+
+                            </div>
+
+                            <p class="stat-label">
+                                Кількість записів
+                            </p>
+
+                            <div class="stat-value" id="totalSleepRecords">
+                                —
+                            </div>
+
+                            <p class="stat-description">
+                                За обраний період
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     ГРАФІКИ СНУ
+                ================================== -->
+
+                <section class="charts-section">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Динаміка сну</h2>
+                            <p>Як змінювалися твої показники протягом часу</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="charts-grid">
+
+
+                        <!-- ТРИВАЛІСТЬ СНУ -->
+
+                        <article class="chart-card chart-card-large">
+
+                            <div class="chart-header">
+
+                                <div>
+                                    <h3>Тривалість сну</h3>
+                                    <p>Кількість годин за кожну ніч</p>
+                                </div>
+
+                                <span class="chart-unit">ГОД</span>
+
+                            </div>
+
+                            <div class="chart-plot" role="img" aria-label="Графік тривалості сну">
+                                <canvas id="durationChart" aria-label="Графік тривалості сну"></canvas>
+                            </div>
+
+                        </article>
+
+
+                        <!-- ЯКІСТЬ СНУ -->
+
+                        <article class="chart-card">
+
+                            <div class="chart-header">
+
+                                <div>
+                                    <h3>Якість сну</h3>
+                                    <p>Твоя суб'єктивна оцінка</p>
+                                </div>
+
+                                <span class="chart-unit">1–5</span>
+
+                            </div>
+
+                            <div class="chart-plot" role="img" aria-label="Графік якості сну">
+                                <canvas id="qualityChart" aria-label="Графік якості сну"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     БІОМЕТРИЧНІ ПОКАЗНИКИ
+                ================================== -->
+
+                <section class="biometrics-section">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Біометричні показники</h2>
+                            <p>Динаміка фізіологічних параметрів під час сну</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="charts-grid">
+
+
+                        <!-- ПУЛЬС -->
+
+                        <article class="chart-card">
+
+                            <div class="chart-header">
+
+                                <div>
+                                    <h3>Серцевий ритм</h3>
+                                    <p>Частота серцевих скорочень</p>
+                                </div>
+
+                                <span class="chart-unit">BPM</span>
+
+                            </div>
+
+                            <div class="chart-plot" role="img" aria-label="Графік серцевого ритму">
+                                <canvas id="heartRateChart" aria-label="Графік серцевого ритму"></canvas>
+                            </div>
+
+                        </article>
+
+
+                        <!-- HRV -->
+
+                        <article class="chart-card">
+
+                            <div class="chart-header">
+
+                                <div>
+                                    <h3>Варіабельність пульсу</h3>
+                                    <p>Зміни показника HRV</p>
+                                </div>
+
+                                <span class="chart-unit">МС</span>
+
+                            </div>
+
+                            <div class="chart-plot" role="img" aria-label="Графік HRV">
+                                <canvas id="hrvChart" aria-label="Графік HRV"></canvas>
+                            </div>
+
+                        </article>
+
+
+                        <!-- SPO2 -->
+
+                        <article class="chart-card">
+
+                            <div class="chart-header">
+
+                                <div>
+                                    <h3>Насичення крові киснем</h3>
+                                    <p>Показник SpO₂</p>
+                                </div>
+
+                                <span class="chart-unit">%</span>
+
+                            </div>
+
+                            <div class="chart-plot" role="img" aria-label="Графік насичення крові киснем">
+                                <canvas id="spo2Chart" aria-label="Графік насичення крові киснем"></canvas>
+                            </div>
+
+                        </article>
+
+
+                        <!-- ЧАСТОТА ДИХАННЯ -->
+
+                        <article class="chart-card">
+
+                            <div class="chart-header">
+
+                                <div>
+                                    <h3>Частота дихання</h3>
+                                    <p>Кількість вдихів за хвилину</p>
+                                </div>
+
+                                <span class="chart-unit">РАЗ/ХВ</span>
+
+                            </div>
+
+                            <div class="chart-plot" role="img" aria-label="Графік частоти дихання">
+                                <canvas id="respiratoryChart" aria-label="Графік частоти дихання"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     РЕГУЛЯРНІСТЬ СНУ
+                ================================== -->
+
+                <section class="regularity-section">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Регулярність режиму</h2>
+                            <p>Аналіз часу засинання та пробудження</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="regularity-grid">
+
+                        <article class="regularity-card">
+
+                            <div class="regularity-icon">
+                                ☾
+                            </div>
+
+                            <div>
+                                <p>Середній час засинання</p>
+
+                                <strong id="averageBedtime">
+                                    —
+                                </strong>
+                            </div>
+
+                        </article>
+
+
+                        <article class="regularity-card">
+
+                            <div class="regularity-icon">
+                                ☀
+                            </div>
+
+                            <div>
+                                <p>Середній час пробудження</p>
+
+                                <strong id="averageWakeTime">
+                                    —
+                                </strong>
+                            </div>
+
+                        </article>
+
+
+                        <article class="regularity-card">
+
+                            <div class="regularity-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8">
+                                    <path d="M3 12L8 17L21 5"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p>Регулярність режиму</p>
+
+                                <strong id="sleepRegularity">
+                                    —
+                                </strong>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     ОСТАННІ ЗАПИСИ
+                ================================== -->
+
+                <section class="recent-records-section">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Останні записи</h2>
+                            <p>Історія твого сну за обраний період</p>
+                        </div>
+
+                        <a href="sleep-entry.html"
+                           class="secondary-link">
+                            Додати запис →
+                        </a>
+
+                    </div>
+
+
+                    <div class="records-table-wrapper">
+
+                        <table class="records-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Дата</th>
+                                    <th>Засинання</th>
+                                    <th>Пробудження</th>
+                                    <th>Тривалість</th>
+                                    <th>Якість</th>
+                                    <th>Пульс</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recentRecordsBody">
+
+                                <!-- Дані додаються через JavaScript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ПРИМІТКА -->
+
+                <div class="analytics-note">
+
+                    <span>ⓘ</span>
+
+                    <p>
+                        Статистика формується на основі записів,
+                        внесених до твого щоденника сну.
+                        Біометричні показники відображаються
+                        лише за наявності відповідних вимірювань.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================
+                 ЯКЩО ЗАПИСІВ НЕМАЄ
+            ================================== -->
+
+            <section id="analyticsEmptyState"
+                     class="analytics-empty"
+                     hidden>
+
+                <div class="empty-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7V12L15 14"/>
+                    </svg>
+
+                </div>
+
+                <h2 id="emptyTitle">Поки немає даних для аналізу</h2>
+
+                <p id="emptyDescription">
+                    Додай перший запис до щоденника сну.
+                    Коли з'являться дані, тут відобразиться
+                    твоя персональна статистика та графіки.
+                </p>
+
+                <a href="sleep-entry.html" class="primary-button">
+                    Додати перший запис
+                    <span>→</span>
+                </a>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

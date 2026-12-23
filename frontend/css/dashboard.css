@@ -1,0 +1,1508 @@
+
+/* ==========================================
+   SLEEPMETRICS — DASHBOARD
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #9257d3;
+    --primary-dark: #7541b5;
+    --primary-light: #f1e8fb;
+
+    --background: #f8f6fb;
+    --white: #ffffff;
+
+    --text-dark: #302443;
+    --text-main: #514564;
+    --text-muted: #9589a5;
+
+    --border: #eee8f4;
+
+    --sidebar-width: 270px;
+}
+
+
+/* ==========================================
+   ЗАГАЛЬНІ СТИЛІ
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ==========================================
+   ОСНОВНА СТРУКТУРА
+========================================== */
+
+.dashboard-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 35px 40px;
+}
+
+
+/* ==========================================
+   БОКОВЕ МЕНЮ
+========================================== */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+
+    padding: 25px 17px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 100;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    min-height: 90px;
+    padding: 15px 10px;
+
+    margin-bottom: 35px;
+}
+
+.sidebar-logo img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sidebar-logo span {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--primary);
+}
+
+.sidebar-label {
+    padding: 0 12px;
+    margin-bottom: 15px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+
+    color: #a397b2;
+}
+
+.sidebar-label-space {
+    margin-top: 30px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 14px;
+    margin-bottom: 3px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: transparent;
+    color: #776b89;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.nav-item:hover {
+    color: var(--primary);
+    background: #f7f1fc;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    background: var(--primary-light);
+    font-weight: 700;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.nav-icon svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: transparent;
+    color: #d07185;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+
+    transition: 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #fff0f3;
+    color: #c94b68;
+}
+
+.sidebar-version {
+    margin-top: 20px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    color: #b2a7bf;
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   ВЕРХНЯ ПАНЕЛЬ
+========================================== */
+
+.topbar {
+    height: 80px;
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 40px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 50;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #897d9a;
+    font-size: 14px;
+}
+
+.breadcrumb span {
+    color: #c7bad4;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.topbar-date {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mobile-menu {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    font-size: 25px;
+    color: var(--primary);
+}
+
+
+/* КНОПКА ВИХОДУ */
+
+.top-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    height: 42px;
+    padding: 0 17px;
+
+    background: #f1eaff;
+    color: #8958ce;
+
+    border: 1px solid #e5d7f8;
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.top-logout-button svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.top-logout-button:hover {
+    background: #8958ce;
+    border-color: #8958ce;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   ПРИВІТАЛЬНИЙ БЛОК
+========================================== */
+
+.welcome-section {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 215px;
+
+    padding: 35px 40px;
+    margin-bottom: 25px;
+
+    background: linear-gradient(
+        115deg,
+        #a269de 0%,
+        #8955ca 55%,
+        #7542b4 100%
+    );
+
+    color: #ffffff;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow: 0 12px 30px rgba(128, 76, 185, 0.13);
+}
+
+.welcome-section > div:first-child {
+    position: relative;
+    max-width: 690px;
+    z-index: 2;
+}
+
+.welcome-label {
+    color: #ebd8ff;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+
+    margin-bottom: 16px;
+}
+
+.welcome-section h1 {
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    margin-bottom: 15px;
+
+    overflow-wrap: anywhere;
+}
+
+.welcome-section h1 span {
+    color: #f4e4ff;
+}
+
+.welcome-section p {
+    max-width: 570px;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #f1e7fc;
+}
+
+.welcome-decoration {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 200px;
+    height: 150px;
+
+    flex-shrink: 0;
+}
+
+.welcome-moon {
+    font-size: 135px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.65);
+
+    transform: rotate(-15deg);
+}
+
+.welcome-decoration span {
+    position: absolute;
+    right: 25px;
+    top: 14px;
+
+    color: #f1dcff;
+    font-size: 30px;
+}
+
+
+/* ==========================================
+   ШВИДКЕ ДОДАВАННЯ ЗАПИСУ
+========================================== */
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 23px 25px;
+
+    margin-bottom: 36px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.quick-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 13px;
+    background: var(--primary-light);
+    color: var(--primary);
+
+    flex-shrink: 0;
+}
+
+.quick-action-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.quick-action-text {
+    flex: 1;
+}
+
+.quick-action-text h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+.quick-action-text p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 14px 22px;
+
+    color: #ffffff;
+    background: linear-gradient(110deg, #a365e3, #8144c3);
+
+    border: none;
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    box-shadow: 0 6px 15px rgba(137, 80, 207, 0.17);
+
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(137, 80, 207, 0.25);
+}
+
+.primary-button span {
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   ЗАГОЛОВКИ РОЗДІЛІВ
+========================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.period-label {
+    padding: 8px 13px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 8px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   КАРТКИ БІОМЕТРИЧНИХ ПОКАЗНИКІВ
+========================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+    margin-bottom: 38px;
+}
+
+.metric-card {
+    min-width: 0;
+
+    padding: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    transition: 0.25s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(72, 45, 100, 0.07);
+}
+
+.metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.metric-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+}
+
+.metric-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.metric-icon.purple {
+    color: #9559d5;
+    background: #f1e7fc;
+}
+
+.metric-icon.pink {
+    color: #e47c9f;
+    background: #fff0f5;
+}
+
+.metric-icon.blue {
+    color: #619ee2;
+    background: #eaf3ff;
+}
+
+.metric-icon.green {
+    color: #60b99a;
+    background: #e9f8f1;
+}
+
+.metric-icon.orange {
+    color: #e7a35b;
+    background: #fff4e7;
+}
+
+.metric-icon.violet {
+    color: #9d77d9;
+    background: #f0eafa;
+}
+
+.metric-tag {
+    color: #aa9eb9;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.metric-title {
+    color: #847792;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    margin-bottom: 10px;
+}
+
+.metric-value {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    color: var(--text-dark);
+
+    margin-bottom: 8px;
+}
+
+.metric-value small {
+    font-size: 13px;
+    font-weight: 500;
+    color: #9f92af;
+}
+
+.metric-description {
+    color: #a498b1;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   АНАЛІТИКА СНУ
+========================================== */
+
+.analytics-heading {
+    margin-top: 12px;
+}
+
+.analytics-grid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.content-card {
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 25px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.card-heading h3 {
+    font-family: 'Manrope', sans-serif;
+
+    color: var(--text-dark);
+
+    font-size: 17px;
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+.card-heading p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.card-menu {
+    color: #ae9fbe;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   ОЦІНКА ЯКОСТІ СНУ
+========================================== */
+
+.score-empty {
+    min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.score-circle {
+    width: 155px;
+    height: 155px;
+
+    padding: 12px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: conic-gradient(
+        #ae80df 0deg,
+        #e9ddf7 180deg,
+        #f3edf9 360deg
+    );
+
+    margin-bottom: 20px;
+}
+
+.score-circle-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.score-circle-inner strong {
+    color: var(--primary);
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.score-circle-inner span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.score-empty h4 {
+    color: var(--text-dark);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.score-empty p {
+    max-width: 290px;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   ГРАФІК ЗА СІМ ДНІВ
+========================================== */
+
+.chart-label {
+    padding: 7px 11px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+    white-space: nowrap;
+}
+
+.empty-chart {
+    width: 100%;
+}
+
+.chart-placeholder {
+    position: relative;
+
+    height: 240px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 15px 0;
+
+    overflow: hidden;
+}
+
+.chart-grid-line {
+    width: 100%;
+    height: 1px;
+
+    border-top: 1px dashed #eae3f2;
+}
+
+.chart-center-message {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 10px;
+}
+
+.chart-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 14px;
+
+    background: #f3ebfb;
+    color: var(--primary);
+
+    margin-bottom: 5px;
+}
+
+.chart-empty-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.chart-center-message strong {
+    color: #80718f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.chart-center-message > span {
+    color: #a99ab9;
+    font-size: 12px;
+}
+
+.chart-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.chart-days span {
+    text-align: center;
+
+    font-size: 12px;
+    color: #a397b2;
+}
+
+
+/* СТИЛІ СТОВПЧИКІВ ГРАФІКА */
+
+.chart-bars {
+    position: absolute;
+
+    top: 15px;
+    right: 0;
+    bottom: 15px;
+    left: 0;
+
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 10px;
+
+    align-items: stretch;
+
+    z-index: 2;
+}
+
+.chart-bars[hidden] {
+    display: none !important;
+}
+
+.chart-bar-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    min-width: 0;
+    height: 100%;
+}
+
+.chart-bar-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.chart-bar-fill {
+    width: 55%;
+    max-width: 34px;
+
+    min-height: 3px;
+
+    background: linear-gradient(
+        180deg,
+        #b98ae9,
+        #8950cf
+    );
+
+    border-radius: 8px 8px 3px 3px;
+
+    transition: height 0.4s ease;
+}
+
+.chart-bar-empty {
+    background: #e9e1f0;
+}
+
+#weeklyChartEmpty[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   НИЖНІ КАРТКИ
+========================================== */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.recommendation-card {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f7f0fd
+    );
+}
+
+.bottom-card-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 13px;
+
+    font-size: 26px;
+
+    margin-bottom: 18px;
+}
+
+.recommendation-card h3 {
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.recommendation-card p {
+    color: #8d819e;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.coming-label {
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    color: var(--primary);
+    background: var(--primary-light);
+
+    border-radius: 7px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+
+/* ==========================================
+   ПРОФІЛЬ КОРИСТУВАЧА
+========================================== */
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    padding: 10px 0 20px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 50%;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.profile-info > div:last-child {
+    min-width: 0;
+}
+
+.profile-info strong {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: var(--text-dark);
+
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-info span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.profile-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    color: #65ad91;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-status span {
+    width: 8px;
+    height: 8px;
+
+    background: #63b99b;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px #e7f7ee;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 20px 0 0;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 11px;
+    color: #aa9db8;
+}
+
+
+/* ==========================================
+   СПЛИВАЮЧЕ ПОВІДОМЛЕННЯ
+========================================== */
+
+.dashboard-toast {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    max-width: calc(100vw - 50px);
+
+    padding: 16px 22px;
+
+    background: #3d2c52;
+    color: #ffffff;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    box-shadow: 0 10px 30px rgba(45, 25, 65, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px);
+
+    transition: 0.25s ease;
+
+    z-index: 999;
+}
+
+.dashboard-toast.show,
+.dashboard-toast.active,
+.dashboard-toast.visible {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   АДАПТИВНІСТЬ — НОУТБУКИ
+========================================== */
+
+@media (max-width: 1250px) {
+
+    :root {
+        --sidebar-width: 245px;
+    }
+
+    .page-content {
+        padding: 30px;
+    }
+
+    .topbar {
+        padding: 0 30px;
+    }
+
+    .sidebar-logo span {
+        font-size: 21px;
+    }
+
+    .metric-card {
+        padding: 19px;
+    }
+
+    .metrics-grid {
+        gap: 15px;
+    }
+
+    .welcome-section h1 {
+        font-size: 30px;
+    }
+
+    .welcome-decoration {
+        width: 140px;
+    }
+
+}
+
+
+/* ==========================================
+   АДАПТИВНІСТЬ — ПЛАНШЕТИ
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   АДАПТИВНІСТЬ — МОБІЛЬНІ
+========================================== */
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: -285px;
+
+        width: 270px;
+        min-width: 270px;
+
+        transition: left 0.3s ease;
+
+        box-shadow: 5px 0 25px rgba(50, 30, 70, 0.08);
+    }
+
+    .sidebar.open,
+    .sidebar.active {
+        left: 0;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        min-height: 70px;
+        height: 70px;
+
+        gap: 15px;
+
+        padding: 0 20px;
+    }
+
+    .topbar-date {
+        display: none;
+    }
+
+    .topbar-right {
+        gap: 12px;
+    }
+
+    .breadcrumb {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .page-content {
+        padding: 25px 20px;
+    }
+
+    .welcome-section {
+        min-height: 190px;
+        padding: 28px;
+    }
+
+    .welcome-section h1 {
+        font-size: 27px;
+    }
+
+    .quick-action {
+        flex-wrap: wrap;
+    }
+
+    .quick-action .primary-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   МАЛІ ЕКРАНИ
+========================================== */
+
+@media (max-width: 500px) {
+
+    .page-content {
+        padding: 18px 13px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .welcome-section {
+        padding: 24px;
+        border-radius: 15px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .welcome-section p {
+        font-size: 13px;
+    }
+
+    .welcome-label {
+        font-size: 9px;
+    }
+
+    .topbar {
+        padding: 0 13px;
+        gap: 10px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .top-logout-button {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+    }
+
+    .top-logout-button span {
+        display: none;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+    }
+
+    .period-label {
+        font-size: 8px;
+        padding: 7px 9px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .chart-placeholder {
+        height: 210px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .metric-value {
+        font-size: 29px;
+    }
+
+}

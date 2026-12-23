@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI-помічник — SleepMetrics</title>
+
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/ai-assistant.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/ai.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="sidebar-logo">
+            <img src="img/logo2.png" alt="SleepMetrics">
+            <span>SleepMetrics</span>
+        </a>
+
+        <div class="sidebar-label">ГОЛОВНЕ МЕНЮ</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="8" height="8" rx="2"/>
+                        <rect x="13" y="3" width="8" height="5" rx="2"/>
+                        <rect x="13" y="10" width="8" height="11" rx="2"/>
+                        <rect x="3" y="13" width="8" height="8" rx="2"/>
+                    </svg>
+                </span>
+                <span>Огляд</span>
+            </a>
+
+            <a href="sleep-entry.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="17" rx="3"/>
+                        <path d="M7 2V6M17 2V6M3 10H21"/>
+                        <path d="M7 14H10M14 14H17"/>
+                    </svg>
+                </span>
+                <span>Щоденник сну</span>
+            </a>
+
+            <a href="calendar.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="17" rx="3"/>
+                        <path d="M7 2V6M17 2V6M3 10H21"/>
+                        <path d="M7 14H10M14 14H17"/>
+                    </svg>
+                </span>
+                <span>Календар сну</span>
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 3V21H21"/>
+                        <path d="M7 14L11 10L15 13L21 5"/>
+                    </svg>
+                </span>
+                <span>Аналітика</span>
+            </a>
+
+            <div class="sidebar-label sidebar-label-space">
+                ІНТЕЛЕКТУАЛЬНІ ФУНКЦІЇ
+            </div>
+
+            <a href="ai-assistant.html" class="nav-item active">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5Z"/>
+                    </svg>
+                </span>
+                <span>AI-помічник</span>
+            </a>
+
+            <a href="recommendations.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L14.5 9L21 12L14.5 15L12 21L9.5 15L3 12L9.5 9Z"/>
+                        <path d="M18 2V6M16 4H20"/>
+                    </svg>
+                </span>
+                <span>Рекомендації</span>
+            </a>
+
+         
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-label">ОБЛІКОВИЙ ЗАПИС</div>
+
+            <a href="profile.html" class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21C4 16.6 7.6 14 12 14C16.4 14 20 16.6 20 21"/>
+                    </svg>
+                </span>
+                <span>Мій профіль</span>
+            </a>
+
+            <button class="logout-button" id="logoutButton" type="button">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 17L15 12L10 7"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3H20V21H12"/>
+                    </svg>
+                </span>
+                <span>Вийти з акаунту</span>
+            </button>
+
+        </div>
+
+        <div class="sidebar-version">
+            SleepMetrics · Version 1.0
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Відкрити меню">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                Особистий кабінет <span>/</span> AI-помічник
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="user-avatar" id="userAvatar">S</div>
+
+                <button type="button" id="topLogoutBtn" class="top-logout-button">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 17L15 12L10 7"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H12"/>
+                    </svg>
+                    <span>Вийти</span>
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="page-content">
+
+            <section class="page-heading">
+                <div class="eyebrow">
+                    <span></span>
+                    ІНТЕЛЕКТУАЛЬНИЙ ПОМІЧНИК
+                </div>
+
+                <h1>AI-помічник <span>SleepMetrics</span></h1>
+
+                <p>
+                    Спілкуйся з AI-помічником, став запитання та отримуй зрозумілі відповіді
+                    про сон, самопочуття, звички й повсякденні теми.
+                </p>
+            </section>
+
+            <section class="ai-chat-card" aria-label="Чат з AI-помічником">
+
+                <div class="ai-chat-header">
+
+                    <div class="ai-chat-identity">
+                        <div class="ai-brand-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14.5 2.8A8.8 8.8 0 1 0 21.2 15a7.2 7.2 0 0 1-6.7-12.2Z"/>
+                                <path d="m17.5 2 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+                                <path d="m5 3 .5 1.4L7 5l-1.5.6L5 7l-.5-1.4L3 5l1.5-.6L5 3Z"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2>SleepMetrics AI</h2>
+                            <p>Твій інтелектуальний співрозмовник</p>
+                        </div>
+                    </div>
+
+                    <div class="ai-chat-actions">
+                        <span class="ai-status">
+                            <span></span>
+                            Готовий до спілкування
+                        </span>
+
+                        <button type="button" class="clear-chat-button" id="clearChatButton"
+                                title="Очистити історію чату">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 7H20M10 11V17M14 11V17M6 7L7 20H17L18 7"/>
+                                <path d="M9 7V4H15V7"/>
+                            </svg>
+                            <span>Очистити чат</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="chat-messages" id="chatMessages"
+                     role="log" aria-live="polite" aria-relevant="additions text">
+
+                    <div class="chat-welcome" id="chatWelcome">
+                        <div class="welcome-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14.5 2.8A8.8 8.8 0 1 0 21.2 15a7.2 7.2 0 0 1-6.7-12.2Z"/>
+                                <path d="m17.5 2 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+                            </svg>
+                        </div>
+
+                        <h3>Привіт! Чим можу допомогти?</h3>
+
+                        <p>
+                            Я SleepMetrics AI. Можемо поговорити про сон, звички,
+                            самопочуття або будь-яку іншу тему.
+                        </p>
+
+                        <div class="quick-prompts" id="quickPrompts">
+                            <button type="button" class="prompt-chip" data-prompt="Як покращити якість сну?">
+                                Як покращити якість сну?
+                            </button>
+                            <button type="button" class="prompt-chip" data-prompt="Поясни простими словами, що таке HRV.">
+                                Що таке HRV?
+                            </button>
+                            <button type="button" class="prompt-chip" data-prompt="Допоможи скласти вечірній режим перед сном.">
+                                Вечірній режим
+                            </button>
+                            <button type="button" class="prompt-chip" data-prompt="Розкажи, як кофеїн впливає на сон.">
+                                Кофеїн і сон
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="chat-composer-wrap">
+
+                    <form class="chat-composer" id="chatForm">
+
+                        <textarea
+                            id="chatInput"
+                            name="message"
+                            rows="1"
+                            maxlength="5000"
+                            placeholder="Напиши своє повідомлення..."
+                            aria-label="Повідомлення для AI-помічника"
+                            required></textarea>
+
+                        <button type="submit" id="sendMessageButton" class="send-message-button"
+                                aria-label="Надіслати повідомлення">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M22 2L11 13"/>
+                                <path d="m22 2-7 20-4-9-9-4 20-7Z"/>
+                            </svg>
+                        </button>
+
+                    </form>
+
+                    <div class="composer-footer">
+                        <span>Enter — надіслати · Shift + Enter — новий рядок</span>
+                        <span>AI може помилятися. Перевіряй важливу інформацію.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+             
+
+            <footer class="dashboard-footer">
+                <span>© 2026 SleepMetrics. Усі права захищені.</span>
+                <span>Твій сон — твій ресурс.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

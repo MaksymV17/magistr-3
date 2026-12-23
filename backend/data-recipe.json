@@ -1,0 +1,46 @@
+[
+    {
+        "id": 1,
+        "title": "Салат з яйцями і куркою",
+        "img": "/img/recipe-1.jpg"
+    },
+    {
+        "id": 2,
+        "title": "Салат з яйцями і тунцем",
+        "img": "/img/recipe-2.jpg"
+    },
+    {
+        "id": 3,
+        "title": "Піца без тіста",
+        "img": "/img/recipe-3.jpg"
+    },
+    {
+        "id": 4,
+        "title": "Салат з яйцями та грибами",
+        "img": "/img/recipe-4.jpg"
+    },
+    {
+        "id": 5,
+        "title": "Салат із вареним горошком і куркою",
+        "img": "/img/recipe-5.jpg"
+    },
+    {
+        "id": 6,
+        "title": "Теплий салат з куркою і фетою",
+        "img": "/img/recipe-6.jpg"
+    },
+    {
+        "id": 7,
+        "title": "Салат з пекінською капустою і тунцем",
+        "img": "/img/recipe-7.jpg"
+    },
+    { "id": 8, "title": "Ліниві голубці", "img": "img/recipe-8.webp" },
+
+    { "id": 9, "title": "Млинці з куркою та грибами", "img": "img/recipe-9.jpg" }, 
+    { "id": 10, "title": "Млинці вівсяні з яблуками та корицею", "img": "img/recipe-10.jpg" },  
+    { "id": 11, "title": "Оладки яблучно-вівсяні", "img": "img/recipe-11.jpg" },
+    { "id": 12, "title": "Капустяний млинець", "img": "img/recipe-12.jpg" },
+    { "id": 13, "title": "Салат з куркою та фетою", "img": "img/recipe-13.jpg" },
+    { "id": 14, "title": "Стручкова квасоля з грибами та вершковим соусом", "img": "img/recipe-14.jpg" }
+
+]

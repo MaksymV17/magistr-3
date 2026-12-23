@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Створи обліковий запис SleepMetrics та почни відстежувати якість свого сну.">
+
+    <title>Реєстрація — SleepMetrics</title>
+
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <link rel="apple-touch-icon" href="img/logo2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/register.css">
+</head>
+
+<body class="auth-page register-page">
+
+    <!-- HEADER -->
+
+    <header class="auth-header">
+
+        <div class="auth-header-container">
+
+            <a href="index.html" class="auth-brand">
+
+                <img src="img/logo2.png" alt="SleepMetrics" class="auth-brand-logo">
+
+                <span>SleepMetrics</span>
+
+            </a>
+
+            <div class="auth-header-right">
+
+                <span>Вже маєте обліковий запис?</span>
+
+                <a href="login.html" class="auth-header-link">
+                    Увійти
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="auth-main">
+
+        <div class="auth-background-decoration auth-decoration-one"></div>
+        <div class="auth-background-decoration auth-decoration-two"></div>
+
+
+        <div class="register-layout">
+
+            <!-- LEFT INFORMATION PANEL -->
+
+            <section class="register-promo">
+
+                <div class="register-promo-content">
+
+                    <div class="register-promo-label">
+                        <span></span>
+                        ТВОЄ ВІДНОВЛЕННЯ ПОЧИНАЄТЬСЯ ТУТ
+                    </div>
+
+                    <h1>
+                        Відкрий новий
+                        <span>рівень якості сну.</span>
+                    </h1>
+
+                    <p>
+                        Створи особистий профіль SleepMetrics,
+                        відстежуй біометричні показники,
+                        аналізуй зміни та краще розумій
+                        свій нічний відпочинок.
+                    </p>
+
+
+                    <!-- DECORATIVE SLEEP VISUAL -->
+
+                    <div class="register-sleep-visual">
+
+                        <div class="register-orbit register-orbit-one"></div>
+                        <div class="register-orbit register-orbit-two"></div>
+
+                        <div class="register-moon">
+                            <div class="register-moon-shadow"></div>
+                        </div>
+
+                        <span class="register-star register-star-one">✦</span>
+                        <span class="register-star register-star-two">✧</span>
+                        <span class="register-star register-star-three">✦</span>
+
+                        <div class="register-wave">
+                            <svg viewBox="0 0 360 65" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+
+                                <path
+                                    d="M2 33 H70 L88 33 L101 13 L115 52 L130 25 L143 33 H190 L205 33 L219 20 L233 43 L246 33 H358"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+                        </div>
+
+                    </div>
+
+
+                    <div class="register-promo-benefits">
+
+                        <div class="register-benefit">
+
+                            <span class="register-benefit-icon">✧</span>
+
+                            <div>
+                                <strong>Персональна аналітика</strong>
+                                <span>Твоя історія та динаміка сну</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="register-benefit">
+
+                            <span class="register-benefit-icon">♡</span>
+
+                            <div>
+                                <strong>Біометричний моніторинг</strong>
+                                <span>Основні показники твого відпочинку</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="register-benefit">
+
+                            <span class="register-benefit-icon">✦</span>
+
+                            <div>
+                                <strong>Інтелектуальні рекомендації</strong>
+                                <span>Аналіз та персональні висновки</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <section class="register-form-section">
+
+                <div class="register-card">
+
+                    <div class="register-card-heading">
+
+                        <div class="register-card-icon">
+                            ✧
+                        </div>
+
+                        <span class="register-overline">
+                            СТВОРЕННЯ ОБЛІКОВОГО ЗАПИСУ
+                        </span>
+
+                        <h2>
+                            Створити акаунт
+                        </h2>
+
+                        <p>
+                            Заповни дані, щоб розпочати моніторинг сну.
+                        </p>
+
+                    </div>
+
+
+                    <form id="registerForm" class="auth-form" novalidate>
+
+                        <!-- EMAIL -->
+
+                        <div class="auth-field">
+
+                            <label for="email">
+                                Електронна пошта
+                            </label>
+
+                            <div class="auth-input-wrapper">
+
+                                <span class="auth-input-icon">✉</span>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="name@example.com"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="auth-field">
+
+                            <label for="password">
+                                Пароль
+                            </label>
+
+                            <div class="auth-input-wrapper">
+
+                                <span class="auth-input-icon">⌑</span>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Створіть пароль"
+                                    autocomplete="new-password"
+                                    minlength="6"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-password-toggle="password"
+                                    aria-label="Показати пароль"
+                                >
+                                    Показати
+                                </button>
+
+                            </div>
+
+                            <!-- PASSWORD STRENGTH -->
+
+                            <div class="password-strength">
+
+                                <div class="password-strength-bars">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <span id="passwordStrengthText">
+                                    Надійність пароля
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div class="auth-field">
+
+                            <label for="confirmPassword">
+                                Підтвердження пароля
+                            </label>
+
+                            <div class="auth-input-wrapper">
+
+                                <span class="auth-input-icon">⌑</span>
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    placeholder="Повторіть пароль"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-password-toggle="confirmPassword"
+                                    aria-label="Показати пароль"
+                                >
+                                    Показати
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ERROR MESSAGE -->
+
+                        <div
+                            class="auth-message auth-error"
+                            id="registerError"
+                            role="alert"
+                            aria-live="polite"
+                            hidden
+                        ></div>
+
+
+                        <!-- SUCCESS MESSAGE -->
+
+                        <div
+                            class="auth-message auth-success"
+                            id="registerSuccess"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></div>
+
+
+                        <!-- SUBMIT -->
+
+                        <button
+                            type="submit"
+                            class="register-submit"
+                            id="registerSubmit"
+                        >
+                            <span>Створити акаунт</span>
+                            <span class="submit-arrow">→</span>
+                        </button>
+
+
+                        <div class="register-form-note">
+                            Створюючи акаунт, ти зможеш зберігати
+                            власну історію показників та відстежувати
+                            динаміку якості сну.
+                        </div>
+
+                    </form>
+
+
+                    <!-- LOGIN LINK -->
+
+                    <div class="register-login">
+
+                        Вже зареєстровані?
+
+                        <a href="login.html">
+                            Увійти в акаунт
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="auth-footer">
+
+        <a href="index.html">SleepMetrics</a>
+
+        <span>
+            © <span id="authYear">2026</span>
+            Усі права захищені.
+        </span>
+
+    </footer>
+
+
+    <script src="js/auth.js" defer></script>
+
+</body>
+</html>

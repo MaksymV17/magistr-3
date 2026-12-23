@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "font-awesome": "^4.7.0",
+    "mongoose": "^8.13.2",
+    "nodemailer": "^6.10.1"
+  }
+}

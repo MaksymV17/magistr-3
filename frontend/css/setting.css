@@ -1,0 +1,121 @@
+.settings-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  color: #555;
+}
+
+h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.setting-item label {
+  font-weight: bold;
+  flex-basis: 30%;
+}
+
+.setting-item input,
+.setting-item select {
+  flex-grow: 1;
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-right: 10px;
+  transition: border 0.3s ease;
+}
+
+/* Оновлені стилі для полів з одиницями */
+.setting-item .input-with-unit {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  gap: 2px; /* Мінімальний відступ між полем і одиницею */
+}
+
+.setting-item .input-with-unit input {
+  width: 60px; /* Зменшена ширина для числових полів */
+  margin-right: 0;
+  padding: 7px 5px; /* Чуток менший padding */
+}
+
+.setting-item .input-with-unit .unit {
+  white-space: nowrap;
+  margin-right: 5px; /* Зменшений відступ праворуч */
+  font-size: 14px; /* Чуток менший розмір шрифту */
+}
+
+.setting-item input:disabled,
+.setting-item select:disabled {
+  background-color: #f0f0f0;
+  color: #777;
+}
+
+button {
+  background-color: #689f38;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #689f38;
+}
+
+button:disabled {
+  background-color: #ccc;
+}
+
+/* Grey Block for "Налаштування раціону" */
+.grey-block {
+  background-color: #f1f1f1;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #555;
+  margin: 20px 0;
+}
+.setting-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.setting-item input {
+  flex-grow: 1;
+  margin-right: 10px;
+  padding: 5px;
+}
+
+.setting-item button {
+  background-color: #689f38; /* Зелений колір кнопок */
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.setting-item button#togglePassword {
+  font-size: 12px; /* Зменшуємо текст на кнопці "Сховати" */
+}
+
+.setting-item button:hover {
+  background-color: #689f38;
+}

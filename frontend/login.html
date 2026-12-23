@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Вхід — SleepMetrics</title>
+
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <link rel="stylesheet" href="css/login.css">
+
+    <script src="js/login.js" defer></script>
+</head>
+
+<body>
+
+<main class="login-layout">
+
+    <!-- ЛІВА ІНФОРМАЦІЙНА ПАНЕЛЬ -->
+    <section class="login-hero">
+
+        <div class="hero-content">
+
+            <a href="index.html" class="hero-logo">
+                <img src="img/logo2.png" alt="SleepMetrics">
+                <span>SleepMetrics</span>
+            </a>
+
+            <div class="hero-heading">
+                <div class="hero-eyebrow">
+                    <span></span>
+                    ТВОЄ ВІДНОВЛЕННЯ ПОЧИНАЄТЬСЯ ТУТ
+                </div>
+
+                <h1>
+                    Повернись до
+                    <span>свого здорового сну.</span>
+                </h1>
+
+                <p>
+                    Увійди до особистого кабінету SleepMetrics,
+                    аналізуй біометричні показники, відстежуй
+                    динаміку та покращуй якість свого відпочинку.
+                </p>
+            </div>
+
+            <!-- ДЕКОРАТИВНА ІЛЮСТРАЦІЯ -->
+            <div class="sleep-illustration">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <svg class="moon-svg" viewBox="0 0 180 180"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M111 19C76 34 57 72 65 109C72 144 105 165 139 155C118 176 81 178 52 158C15 132 7 83 32 46C51 17 82 7 111 19Z"
+                        fill="#F1DFFF"/>
+                    <path d="M128 32L132 43L143 47L132 51L128 62L124 51L113 47L124 43Z"
+                          fill="#E8CFFF"/>
+                </svg>
+
+                <svg class="heartbeat-svg" viewBox="0 0 500 100"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M0 55 H105 L130 55 L151 24 L177 82 L201 43 L224 55 H340 L365 55 L388 29 L411 70 L435 55 H500"
+                        fill="none"
+                        stroke="#E5C8FF"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+
+                <span class="star star-one">✦</span>
+                <span class="star star-two">✧</span>
+                <span class="star star-three">✦</span>
+
+            </div>
+
+            <!-- ПЕРЕВАГИ -->
+            <div class="hero-features">
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <path d="M3 17L8 12L12 15L21 5"/>
+                            <path d="M15 5H21V11"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Персональна аналітика</h3>
+                        <p>Твоя історія та динаміка сну</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <path d="M12 21S3 15.5 3 9.5C3 4.5 9 3 12 7C15 3 21 4.5 21 9.5C21 15.5 12 21 12 21Z"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Біометричний моніторинг</h3>
+                        <p>Основні показники твого відпочинку</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Інтелектуальні рекомендації</h3>
+                        <p>Аналіз та персональні висновки</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ПРАВА ПАНЕЛЬ ВХОДУ -->
+    <section class="login-form-section">
+
+        <div class="login-card">
+
+            <div class="form-logo">
+                <img src="img/logo2.png" alt="SleepMetrics">
+            </div>
+
+            <div class="form-heading">
+
+                <span class="form-eyebrow">
+                    ОСОБИСТИЙ ПРОСТІР
+                </span>
+
+                <h2>З поверненням!</h2>
+
+                <p>
+                    Увійди до свого облікового запису,
+                    щоб продовжити моніторинг сну.
+                </p>
+
+            </div>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Електронна пошта
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="M3 7L12 13L21 7"/>
+                        </svg>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Введіть e-mail"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <div class="password-label">
+                        <label for="password">Пароль</label>
+
+                        <button
+                            type="button"
+                            id="forgotPasswordBtn"
+                            class="forgot-password">
+                            Забули пароль?
+                        </button>
+                    </div>
+
+                    <div class="input-wrapper password-wrapper">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7">
+                            <rect x="4" y="10" width="16" height="11" rx="2"/>
+                            <path d="M8 10V7A4 4 0 0 1 16 7V10"/>
+                        </svg>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Введіть пароль"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="showPasswordBtn"
+                            class="show-password">
+                            Показати
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ПОВІДОМЛЕННЯ -->
+                <div
+                    id="loginMessage"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+
+                <!-- КНОПКА ВХОДУ -->
+                <button
+                    type="submit"
+                    id="loginSubmit"
+                    class="login-submit">
+
+                    <span>Увійти до акаунту</span>
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <path d="M5 12H19"/>
+                        <path d="M12 5L19 12L12 19"/>
+                    </svg>
+
+                </button>
+
+            </form>
+
+
+            <div class="register-prompt">
+
+                <span>Ще не маєш облікового запису?</span>
+
+                <a href="register.html">
+                    Створити акаунт
+                </a>
+
+            </div>
+
+
+            <div class="form-footer">
+                <a href="index.html">Повернутися на головну</a>
+                <span>© 2026 SleepMetrics</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

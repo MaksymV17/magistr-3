@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= recipe.title %> - Як приготувати</title>
+    <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/recipe.css">
+    <link rel="icon" type="image/png" href="/img/logo2.png">
+
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="/img/logo2.png" alt="Slim Body Logo" class="logo-img">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/login.html">Продукти</a></li>
+                    <li><a href="#">Рецепти</a></li>
+                    <li><a href="/mass.index.html">Розрахунок ІМТ</a></li>
+                    <li><a href="/date-calories.html">Розрахунок калорійності</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="register"><a href="register.html">Реєстрація</a></button>
+                <button class="login"><a href="login.html">Вхід</a></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="recipe-container">
+        <a href="/" class="back-to-recipes">Назад до всіх рецептів</a>
+
+        <h1><%= recipe.title %></h1>
+
+        <div class="recipe-details">
+            <div class="recipe-image">
+                <img src="<%= recipe.img %>" alt="<%= recipe.title %>">
+            </div>
+            <div class="recipe-info">
+                <h2>Інгредієнти</h2>
+                <ul>
+                    <% recipe.ingredients.forEach(function(ingredient) { %>
+                        <li><%= ingredient %></li>
+                    <% }); %>
+                </ul>
+
+                <h2>Спосіб приготування</h2>
+                <p><%= recipe.instructions %></p>
+
+                <h3>Калорії: <%= recipe.calories %> ккал</h3>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Slim Body. Усі права захищені.</p>
+    </footer>
+</body>
+</html>

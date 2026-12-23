@@ -1,0 +1,1811 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SleepMetrics — інтелектуальна платформа моніторингу та аналізу якості сну за допомогою штучного інтелекту.">
+
+    <title>SleepMetrics — Розумний моніторинг сну</title>
+    <!-- FAVICON -->
+<link rel="icon" type="image/png" href="./img/logo2.png?v=1">
+<link rel="shortcut icon" href="./img/logo2.png?v=1" type="image/png">
+<link rel="apple-touch-icon" href="./img/logo2.png">
+<meta name="theme-color" content="#ffffff">
+    <!-- Шрифти -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Стилі головної сторінки -->
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header" id="header">
+
+        <div class="header-container">
+
+            <!-- Логотип -->
+            <a href="index.html" class="brand" aria-label="SleepMetrics — головна">
+
+    <span class="brand-mark">
+        <img src="img/logo2.png" alt="" class="brand-icon-image">
+    </span>
+
+    <span class="brand-name">SleepMetrics</span>
+
+</a>
+
+            <!-- Навігація -->
+            <nav class="main-navigation" id="mainNavigation">
+
+                <a href="#top" class="nav-link active">Головна</a>
+
+                <a href="#features" class="nav-link">Можливості</a>
+                <a href="#about" class="nav-link">Бібліотека знань</a>
+
+            </nav>
+
+            <!-- Кнопки авторизації -->
+            <div class="header-actions">
+
+                <a href="login.html" class="btn-login">
+                    Вхід
+                </a>
+
+                <a href="register.html" class="btn-register">
+                    Реєстрація
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <!-- Мобільне меню -->
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                aria-label="Відкрити меню"
+                aria-expanded="false"
+                aria-controls="mainNavigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <main>
+
+        <section class="hero-section" id="top">
+
+            <!-- Декоративні елементи -->
+            <div class="hero-decoration hero-decoration-one"></div>
+            <div class="hero-decoration hero-decoration-two"></div>
+
+            <div class="hero-container">
+
+                <!-- Ліва частина -->
+                <div class="hero-content">
+
+                    <div class="hero-label">
+
+                        <span class="label-icon">
+                            <i class="moon-icon">☾</i>
+                        </span>
+
+                        <span>Інтелектуальна платформа моніторингу сну</span>
+
+                    </div>
+
+
+                    <h1 class="hero-title">
+
+                        Зрозумій свій сон.
+
+                        <span>Покращуй своє відновлення.</span>
+
+                    </h1>
+
+
+                    <p class="hero-description">
+
+                        Відстежуй біометричні показники, аналізуй якість
+                        сну та отримуй персоналізовані рекомендації
+                        за допомогою штучного інтелекту.
+
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="register.html" class="hero-button-primary">
+
+                            Почати моніторинг
+
+                            <span>→</span>
+
+                        </a>
+
+
+                        <a href="#features" class="hero-button-secondary">
+
+                            Дізнатися більше
+
+                            <span>↓</span>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-benefits">
+
+                        <div class="benefit-item">
+
+                            <span class="benefit-icon">✦</span>
+
+                            <span>Персональна аналітика</span>
+
+                        </div>
+
+
+                        <div class="benefit-item">
+
+                            <span class="benefit-icon">✦</span>
+
+                            <span>Штучний інтелект</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Права частина: демонстраційна візуалізація -->
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+
+                    <!-- Місяць -->
+                    <div class="moon-scene">
+
+                        <div class="moon-orbit orbit-one"></div>
+
+                        <div class="moon-orbit orbit-two"></div>
+
+                        <div class="moon">
+
+                            <div class="moon-shadow"></div>
+
+                        </div>
+
+
+                        <span class="star star-one">✦</span>
+                        <span class="star star-two">✧</span>
+                        <span class="star star-three">✦</span>
+                        <span class="star star-four">·</span>
+
+                    </div>
+
+
+                    <!-- Картка аналітики -->
+                    <div class="sleep-preview-card">
+
+                        <div class="preview-header">
+
+                            <div>
+
+                                <span class="preview-overline">
+                                    SLEEPMETRICS ANALYTICS
+                                </span>
+
+                                <h3>Ваш сон у фокусі</h3>
+
+                            </div>
+
+                            <div class="preview-moon-icon">
+                                ☾
+                            </div>
+
+                        </div>
+
+
+                        <div class="sleep-score">
+
+                            <div class="score-circle">
+
+                                <div class="score-circle-inner">
+
+                                    <strong>87</strong>
+
+                                    <span>/ 100</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="score-description">
+
+                                <span class="score-status">
+                                    Демонстраційні дані
+                                </span>
+
+                                <strong>Якість сну</strong>
+
+                                <span>Приклад оцінювання</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-divider"></div>
+
+
+                        <div class="preview-statistics">
+
+                            <div class="preview-stat">
+
+                                <div class="stat-icon purple-icon">
+                                    ☾
+                                </div>
+
+                                <div>
+
+                                    <span>Тривалість сну</span>
+
+                                    <strong>7 год 42 хв</strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="preview-stat">
+
+                                <div class="stat-icon pink-icon">
+                                    ♡
+                                </div>
+
+                                <div>
+
+                                    <span>Середній пульс</span>
+
+                                    <strong>58 уд./хв</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-footer">
+
+                            <span class="footer-pulse"></span>
+
+                            Демонстрація можливостей платформи
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Плаваюча картка AI -->
+                    <div class="floating-ai-card">
+
+                        <div class="ai-card-icon">
+                            ✧
+                        </div>
+
+                        <div>
+
+                            <strong>Sleep AI</strong>
+
+                            <span>Інтелектуальний аналіз</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Нижній декоративний елемент -->
+            <div class="hero-bottom-decoration"></div>
+
+        </section>
+
+
+<!-- ==========================================
+     SECTION 02 — SLEEP FACTS CAROUSEL
+========================================== -->
+ 
+<!-- ==========================================
+     SECTION 02 — SLEEP FACTS CAROUSEL
+========================================== -->
+
+<section class="sleep-facts-section" id="sleep-facts">
+
+    <div class="sleep-facts-container">
+
+        <!-- SECTION HEADING -->
+
+        <div class="section-heading">
+
+            <div class="section-kicker">
+                <span class="kicker-line"></span>
+                ЦІКАВЕ ПРО СОН
+                <span class="kicker-line"></span>
+            </div>
+
+            <h2>
+                Сон у <span>цифрах</span>
+            </h2>
+
+            <p>
+                Дізнайся більше про особливості сну,
+                біометричні показники та їхній вплив
+                на відновлення організму.
+            </p>
+
+        </div>
+
+
+        <!-- CAROUSEL -->
+
+        <div class="facts-carousel">
+
+            <div class="facts-track" data-facts-track>
+
+
+                <!-- CARD 1 -->
+
+                <article class="fact-card">
+
+                    <div class="fact-card-top">
+
+                        <span class="fact-card-tag">
+                            ДЛЯ ДОРОСЛИХ
+                        </span>
+
+                        <span class="fact-card-number">01</span>
+
+                    </div>
+
+                    <div class="fact-card-visual">
+
+                        <div class="fact-card-orb"></div>
+
+                        <div class="fact-card-value">7–9</div>
+
+                        <span class="fact-card-unit">
+                            годин
+                        </span>
+
+                    </div>
+
+                    <h3>Скільки потрібно спати?</h3>
+
+                    <p>
+                        Для більшості дорослих рекомендовано
+                        спати від 7 до 9 годин на добу,
+                        щоб підтримувати здоров'я та
+                        повноцінне відновлення.
+                    </p>
+
+                    <div class="fact-card-footer">
+                        <span class="fact-footer-dot"></span>
+                        Рекомендована тривалість
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+
+                <article class="fact-card fact-card-alt">
+
+                    <div class="fact-card-top">
+
+                        <span class="fact-card-tag">
+                            ДЛЯ ПІДЛІТКІВ
+                        </span>
+
+                        <span class="fact-card-number">02</span>
+
+                    </div>
+
+                    <div class="fact-card-visual">
+
+                        <div class="fact-card-orb"></div>
+
+                        <div class="fact-card-value">8–10</div>
+
+                        <span class="fact-card-unit">
+                            годин
+                        </span>
+
+                    </div>
+
+                    <h3>Сон у підлітковому віці</h3>
+
+                    <p>
+                        Підліткам віком від 13 до 18 років
+                        потрібно більше часу для сну,
+                        оскільки організм активно росте
+                        та розвивається.
+                    </p>
+
+                    <div class="fact-card-footer">
+                        <span class="fact-footer-dot"></span>
+                        Рекомендація для віку 13–18 років
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+
+                <article class="fact-card">
+
+                    <div class="fact-card-top">
+
+                        <span class="fact-card-tag">
+                            СТРУКТУРА СНУ
+                        </span>
+
+                        <span class="fact-card-number">03</span>
+
+                    </div>
+
+                    <div class="fact-card-visual">
+
+                        <div class="fact-card-orb"></div>
+
+                        <div class="fact-card-value fact-value-text">
+                            NREM + REM
+                        </div>
+
+                        <span class="fact-card-unit">
+                            основні групи стадій сну
+                        </span>
+
+                    </div>
+
+                    <h3>Як організований сон?</h3>
+
+                    <p>
+                        Сон складається з фаз NREM та REM,
+                        які чергуються протягом ночі
+                        й відіграють різну роль
+                        у відновленні організму.
+                    </p>
+
+                    <div class="fact-card-footer">
+                        <span class="fact-footer-dot"></span>
+                        Архітектура сну
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 4 -->
+
+                <article class="fact-card fact-card-alt">
+
+                    <div class="fact-card-top">
+
+                        <span class="fact-card-tag">
+                            БІОМЕТРИКА
+                        </span>
+
+                        <span class="fact-card-number">04</span>
+
+                    </div>
+
+                    <div class="fact-card-visual">
+
+                        <div class="fact-card-orb"></div>
+
+                        <div class="fact-card-value">HRV</div>
+
+                        <span class="fact-card-unit">
+                            варіабельність серцевого ритму
+                        </span>
+
+                    </div>
+
+                    <h3>Що таке HRV?</h3>
+
+                    <p>
+                        HRV відображає зміну часових
+                        інтервалів між серцевими скороченнями.
+                        Його динаміку важливо оцінювати
+                        з урахуванням особистих показників.
+                    </p>
+
+                    <div class="fact-card-footer">
+                        <span class="fact-footer-dot"></span>
+                        Індивідуальний показник
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 5 -->
+
+                <article class="fact-card">
+
+                    <div class="fact-card-top">
+
+                        <span class="fact-card-tag">
+                            РЕЖИМ СНУ
+                        </span>
+
+                        <span class="fact-card-number">05</span>
+
+                    </div>
+
+                    <div class="fact-card-visual">
+
+                        <div class="fact-card-orb"></div>
+
+                        <div class="fact-card-value fact-value-text">
+                            РЕЖИМ
+                        </div>
+
+                        <span class="fact-card-unit">
+                            регулярність сну
+                        </span>
+
+                    </div>
+
+                    <h3>Чому важлива регулярність?</h3>
+
+                    <p>
+                        Регулярний час засинання та
+                        пробудження допомагає підтримувати
+                        стабільний циркадний ритм
+                        організму.
+                    </p>
+
+                    <div class="fact-card-footer">
+                        <span class="fact-footer-dot"></span>
+                        Здорові звички
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 6 -->
+
+                <article class="fact-card fact-card-alt">
+
+                    <div class="fact-card-top">
+
+                        <span class="fact-card-tag">
+                            СВІТЛО ТА БІОРИТМИ
+                        </span>
+
+                        <span class="fact-card-number">06</span>
+
+                    </div>
+
+                    <div class="fact-card-visual">
+
+                        <div class="fact-card-orb"></div>
+
+                        <div class="fact-card-value fact-value-text">
+                            СВІТЛО
+                        </div>
+
+                        <span class="fact-card-unit">
+                            природний регулятор біоритмів
+                        </span>
+
+                    </div>
+
+                    <h3>Світло впливає на сон</h3>
+
+                    <p>
+                        Денне освітлення допомагає
+                        синхронізувати внутрішній біологічний
+                        годинник, а приглушене світло ввечері
+                        сприяє підготовці організму до сну.
+                    </p>
+
+                    <div class="fact-card-footer">
+                        <span class="fact-footer-dot"></span>
+                        Циркадні ритми
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            
+<!-- CAROUSEL CONTROLS -->
+
+
+<!-- CAROUSEL CONTROLS -->
+
+<div class="facts-controls">
+
+    <!-- ЛІЧИЛЬНИК ЗЛІВА -->
+
+    <div class="facts-controls-info">
+
+        <span class="facts-current" data-facts-current>
+            01
+        </span>
+
+        <span class="facts-separator">/</span>
+
+        <span class="facts-total" data-facts-total>
+            06
+        </span>
+
+        <span class="facts-controls-label">
+            Цікаве про сон
+        </span>
+
+    </div>
+
+
+    <!-- СТРІЛКИ СПРАВА -->
+
+    <div class="facts-arrows">
+
+        <button
+            class="facts-arrow"
+            data-facts-prev
+            aria-label="Попередня картка"
+            disabled
+        >
+            ←
+        </button>
+
+        <button
+            class="facts-arrow"
+            data-facts-next
+            aria-label="Наступна картка"
+        >
+            →
+        </button>
+
+    </div>
+
+</div>
+
+
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     SECTION 03 — HEALTHY SLEEP HABITS
+========================================== -->
+
+<section class="sleep-habits-section" id="sleep-habits">
+
+    <div class="habits-container">
+
+        <!-- SECTION HEADING -->
+
+        <div class="habits-heading">
+
+            <div class="habits-kicker">
+                <span></span>
+                КОРИСНІ ПОРАДИ
+                <span></span>
+            </div>
+
+            <h2>
+                Звички для <span>якісного сну</span>
+            </h2>
+
+            <p>
+                Невеликі зміни у повсякденному житті
+                можуть допомогти сформувати здоровий
+                режим сну та повноцінного відпочинку.
+            </p>
+
+        </div>
+
+
+        <!-- HABITS CAROUSEL -->
+
+        <div class="habits-carousel">
+
+            <div class="habits-track" data-habits-track>
+
+
+                <!-- HABIT 1 -->
+
+                <article class="habit-card is-current">
+
+                    <div class="habit-card-top">
+
+                        <span class="habit-tag">
+                            РЕЖИМ
+                        </span>
+
+                        <span class="habit-number">01</span>
+
+                    </div>
+
+                    <div class="habit-visual">
+
+                        <div class="habit-orb"></div>
+
+                        <span class="habit-symbol">◷</span>
+
+                        <span class="habit-visual-label">
+                            REGULAR SCHEDULE
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Стабільний графік
+                    </h3>
+
+                    <p>
+                        Намагайся лягати спати та прокидатися
+                        приблизно в один і той самий час,
+                        навіть у вихідні. Це допомагає
+                        підтримувати природний біологічний ритм.
+                    </p>
+
+                    <div class="habit-footer">
+                        <span></span>
+                        Регулярність щодня
+                    </div>
+
+                </article>
+
+
+                <!-- HABIT 2 -->
+
+                <article class="habit-card">
+
+                    <div class="habit-card-top">
+
+                        <span class="habit-tag">
+                            БІОРИТМИ
+                        </span>
+
+                        <span class="habit-number">02</span>
+
+                    </div>
+
+                    <div class="habit-visual habit-visual-alt">
+
+                        <div class="habit-orb"></div>
+
+                        <span class="habit-symbol">☀</span>
+
+                        <span class="habit-visual-label">
+                            NATURAL DAYLIGHT
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Ранкове світло
+                    </h3>
+
+                    <p>
+                        Проводь час при природному освітленні
+                        протягом дня. Особливо корисно
+                        отримувати денне світло вранці,
+                        щоб підтримувати циркадний ритм.
+                    </p>
+
+                    <div class="habit-footer">
+                        <span></span>
+                        Природне освітлення
+                    </div>
+
+                </article>
+
+
+                <!-- HABIT 3 -->
+
+                <article class="habit-card">
+
+                    <div class="habit-card-top">
+
+                        <span class="habit-tag">
+                            ХАРЧУВАННЯ
+                        </span>
+
+                        <span class="habit-number">03</span>
+
+                    </div>
+
+                    <div class="habit-visual">
+
+                        <div class="habit-orb"></div>
+
+                        <span class="habit-symbol">☕</span>
+
+                        <span class="habit-visual-label">
+                            CAFFEINE CONTROL
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Контроль кофеїну
+                    </h3>
+
+                    <p>
+                        Кофеїн може впливати на здатність
+                        засинати та якість сну. Намагайся
+                        обмежувати каву, енергетики
+                        та інші джерела кофеїну ввечері.
+                    </p>
+
+                    <div class="habit-footer">
+                        <span></span>
+                        Увага до стимуляторів
+                    </div>
+
+                </article>
+
+
+                <!-- HABIT 4 -->
+
+                <article class="habit-card">
+
+                    <div class="habit-card-top">
+
+                        <span class="habit-tag">
+                            ВЕЧІРНІЙ РИТУАЛ
+                        </span>
+
+                        <span class="habit-number">04</span>
+
+                    </div>
+
+                    <div class="habit-visual habit-visual-alt">
+
+                        <div class="habit-orb"></div>
+
+                        <span class="habit-symbol">☾</span>
+
+                        <span class="habit-visual-label">
+                            EVENING RELAX
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Вечірній спокій
+                    </h3>
+
+                    <p>
+                        Перед сном відмовся від надмірної
+                        активності, приглуши освітлення,
+                        обмеж використання гаджетів
+                        та приділи час розслабленню.
+                    </p>
+
+                    <div class="habit-footer">
+                        <span></span>
+                        Підготовка до сну
+                    </div>
+
+                </article>
+
+
+                <!-- HABIT 5 -->
+
+                <article class="habit-card">
+
+                    <div class="habit-card-top">
+
+                        <span class="habit-tag">
+                            СЕРЕДОВИЩЕ
+                        </span>
+
+                        <span class="habit-number">05</span>
+
+                    </div>
+
+                    <div class="habit-visual">
+
+                        <div class="habit-orb"></div>
+
+                        <span class="habit-symbol">✧</span>
+
+                        <span class="habit-visual-label">
+                            SLEEP ENVIRONMENT
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Комфортна спальня
+                    </h3>
+
+                    <p>
+                        Подбай про темряву, тишу
+                        та комфортну температуру
+                        у спальні. Зручне середовище
+                        допомагає створити умови для відпочинку.
+                    </p>
+
+                    <div class="habit-footer">
+                        <span></span>
+                        Комфортне середовище
+                    </div>
+
+                </article>
+
+
+                <!-- HABIT 6 -->
+
+                <article class="habit-card">
+
+                    <div class="habit-card-top">
+
+                        <span class="habit-tag">
+                            АКТИВНІСТЬ
+                        </span>
+
+                        <span class="habit-number">06</span>
+
+                    </div>
+
+                    <div class="habit-visual habit-visual-alt">
+
+                        <div class="habit-orb"></div>
+
+                        <span class="habit-symbol">↗</span>
+
+                        <span class="habit-visual-label">
+                            DAILY MOVEMENT
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Фізична активність
+                    </h3>
+
+                    <p>
+                        Регулярна фізична активність
+                        протягом дня позитивно впливає
+                        на загальне самопочуття
+                        та може сприяти кращому сну.
+                    </p>
+
+                    <div class="habit-footer">
+                        <span></span>
+                        Рух протягом дня
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- HABITS CONTROLS -->
+
+            <div class="habits-controls">
+
+                <div class="habits-counter">
+
+                    <span data-habits-current>01</span>
+
+                    <span class="habits-divider">/</span>
+
+                    <span data-habits-total>06</span>
+
+                    <span class="habits-counter-label">
+                        Корисні звички
+                    </span>
+
+                </div>
+
+
+                <div class="habits-arrows">
+
+                    <button
+                        class="habits-arrow"
+                        data-habits-prev
+                        aria-label="Попередня звичка"
+                        disabled
+                    >
+                        ←
+                    </button>
+
+                    <button
+                        class="habits-arrow"
+                        data-habits-next
+                        aria-label="Наступна звичка"
+                    >
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     SECTION 05 — SLEEPMETRICS FEATURES
+========================================== -->
+
+<section class="features-section" id="features">
+
+    <div class="features-container">
+
+        <!-- SECTION HEADING -->
+
+        <div class="features-heading">
+
+            <div class="features-kicker">
+                <span></span>
+                МОЖЛИВОСТІ ПЛАТФОРМИ
+                <span></span>
+            </div>
+
+            <h2>
+                Усе для <span>якісного сну</span>
+            </h2>
+
+            <p>
+                Відстежуй, аналізуй та покращуй якість свого сну
+                за допомогою персональних інструментів
+                і технологій штучного інтелекту.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURES GRID -->
+
+        <div class="features-grid">
+
+
+            <!-- 01 SLEEP DIARY -->
+
+            <article class="feature-card">
+
+                <div class="feature-card-top">
+                    <span class="feature-number">01</span>
+                    <span class="feature-tag">ОБЛІК СНУ</span>
+                </div>
+
+                <div class="feature-icon-box">
+                    <div class="feature-icon">☾</div>
+                    <div class="feature-icon-glow"></div>
+                </div>
+
+                <h3>Щоденник сну</h3>
+
+                <p>
+                    Записуй час засинання, пробудження,
+                    тривалість відпочинку та біометричні
+                    показники. Веди власну історію сну.
+                </p>
+
+                <div class="feature-card-bottom">
+                    <span class="feature-dot"></span>
+                    Персональні записи
+                </div>
+
+            </article>
+
+
+            <!-- 02 CALENDAR -->
+
+            <article class="feature-card">
+
+                <div class="feature-card-top">
+                    <span class="feature-number">02</span>
+                    <span class="feature-tag">ПЛАНУВАННЯ</span>
+                </div>
+
+                <div class="feature-icon-box">
+                    <div class="feature-icon">▦</div>
+                    <div class="feature-icon-glow"></div>
+                </div>
+
+                <h3>Календар сну</h3>
+
+                <p>
+                    Переглядай історію сну за днями,
+                    відстежуй регулярність режиму
+                    та порівнюй показники протягом місяця.
+                </p>
+
+                <div class="feature-card-bottom">
+                    <span class="feature-dot"></span>
+                    Історія та регулярність
+                </div>
+
+            </article>
+
+
+            <!-- 03 ANALYTICS -->
+
+            <article class="feature-card">
+
+                <div class="feature-card-top">
+                    <span class="feature-number">03</span>
+                    <span class="feature-tag">СТАТИСТИКА</span>
+                </div>
+
+                <div class="feature-icon-box">
+                    <div class="feature-icon">⌁</div>
+                    <div class="feature-icon-glow"></div>
+                </div>
+
+                <h3>Персональна аналітика</h3>
+
+                <p>
+                    Аналізуй тривалість сну, графіки
+                    та динаміку біометричних показників.
+                    Відстежуй власний прогрес.
+                </p>
+
+                <div class="feature-card-bottom">
+                    <span class="feature-dot"></span>
+                    Візуалізація показників
+                </div>
+
+            </article>
+
+
+            <!-- 04 AI MONITORING -->
+
+            <article class="feature-card feature-card-ai">
+
+                <div class="feature-card-top">
+                    <span class="feature-number">04</span>
+                    <span class="feature-tag">ШТУЧНИЙ ІНТЕЛЕКТ</span>
+                </div>
+
+                <div class="feature-icon-box">
+                    <div class="feature-icon">✧</div>
+                    <div class="feature-icon-glow"></div>
+                </div>
+
+                <h3>AI-моніторинг</h3>
+
+                <p>
+                    Використовуй штучний інтелект для аналізу
+                    показників сну, виявлення закономірностей
+                    та отримання персональних рекомендацій.
+                </p>
+
+                <div class="feature-card-bottom">
+                    <span class="feature-dot"></span>
+                    Інтелектуальний аналіз
+                </div>
+
+            </article>
+
+
+            <!-- 05 AI ASSISTANT -->
+
+            <article class="feature-card feature-card-ai">
+
+                <div class="feature-card-top">
+                    <span class="feature-number">05</span>
+                    <span class="feature-tag">AI ПОМІЧНИК</span>
+                </div>
+
+                <div class="feature-icon-box">
+                    <div class="feature-icon">◉</div>
+                    <div class="feature-icon-glow"></div>
+                </div>
+
+                <h3>AI-помічник</h3>
+
+                <p>
+                    Спілкуйся з інтелектуальним помічником,
+                    став запитання про сон та отримуй
+                    пояснення власних показників.
+                </p>
+
+                <div class="feature-card-bottom">
+                    <span class="feature-dot"></span>
+                    Персональна взаємодія
+                </div>
+
+            </article>
+
+
+            <!-- 06 KNOWLEDGE -->
+
+            <article class="feature-card">
+
+                <div class="feature-card-top">
+                    <span class="feature-number">06</span>
+                    <span class="feature-tag">НАУКОВІ ЗНАННЯ</span>
+                </div>
+
+                <div class="feature-icon-box">
+                    <div class="feature-icon">✧</div>
+                    <div class="feature-icon-glow"></div>
+                </div>
+
+                <h3>Бібліотека знань</h3>
+
+                <p>
+                    Дізнавайся про фізіологію сну,
+                    гігієну відпочинку, біометричні показники
+                    та вплив способу життя на сон.
+                </p>
+
+                <div class="feature-card-bottom">
+                    <span class="feature-dot"></span>
+                    Корисні матеріали
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- BOTTOM INFORMATION -->
+
+        <div class="features-bottom">
+
+            <div class="features-bottom-icon">
+                ✦
+            </div>
+
+            <div class="features-bottom-text">
+
+                <strong>
+                    Твій сон. Твої показники. Твоє відновлення.
+                </strong>
+
+                <span>
+                    Усі інструменти для персонального моніторингу
+                    якості сну в одній платформі.
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     SECTION — KNOWLEDGE LIBRARY
+========================================== -->
+
+<section class="knowledge-section" id="about">
+
+    <div class="knowledge-container">
+
+        <div class="knowledge-heading">
+
+            <div class="knowledge-kicker">
+                <span></span>
+                БІБЛІОТЕКА ЗНАНЬ
+                <span></span>
+            </div>
+
+            <h2>
+                Відкривай більше про <span>свій сон</span>
+            </h2>
+
+            <p>
+                Науково обґрунтована інформація про сон,
+                біометричні показники та фактори,
+                які впливають на якість відпочинку.
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="knowledge-toolbar">
+
+            <div class="knowledge-search">
+
+                <span class="knowledge-search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="knowledgeSearch"
+                    placeholder="Знайти матеріал..."
+                    aria-label="Пошук матеріалів"
+                >
+
+            </div>
+
+            <div class="knowledge-filters">
+
+                <button class="knowledge-filter active"
+                        data-knowledge-filter="all"
+                        aria-pressed="true">
+                    Усі матеріали
+                </button>
+
+                <button class="knowledge-filter"
+                        data-knowledge-filter="basics"
+                        aria-pressed="false">
+                    Основи сну
+                </button>
+
+                <button class="knowledge-filter"
+                        data-knowledge-filter="physiology"
+                        aria-pressed="false">
+                    Фізіологія
+                </button>
+
+                <button class="knowledge-filter"
+                        data-knowledge-filter="biometrics"
+                        aria-pressed="false">
+                    Біометрія
+                </button>
+
+                <button class="knowledge-filter"
+                        data-knowledge-filter="lifestyle"
+                        aria-pressed="false">
+                    Спосіб життя
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- LIBRARY GRID -->
+
+        <div class="knowledge-grid" id="knowledgeGrid">
+
+            <!-- CARD 01 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="basics"
+                     data-search="основи здорового сну значення сон відновлення">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">ОСНОВИ СНУ</span>
+                    <span class="knowledge-number">01</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-moon">☾</div>
+
+                <h3>Чому сон такий важливий?</h3>
+
+                <p>
+                    Дізнайся, як сон впливає на фізичне
+                    відновлення, пам'ять, концентрацію
+                    та загальне самопочуття.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="sleep-basics">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- CARD 02 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="physiology"
+                     data-search="фази сну REM NREM глибокий сон">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">ФІЗІОЛОГІЯ</span>
+                    <span class="knowledge-number">02</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-stars">✧</div>
+
+                <h3>Фази та цикли сну</h3>
+
+                <p>
+                    Що відбувається з організмом під час
+                    NREM та REM-сну і чому ці стадії
+                    важливі для відновлення.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="sleep-stages">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- CARD 03 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="basics"
+                     data-search="тривалість сну скільки потрібно спати норма">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">ТРИВАЛІСТЬ СНУ</span>
+                    <span class="knowledge-number">03</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-clock">◷</div>
+
+                <h3>Скільки потрібно спати?</h3>
+
+                <p>
+                    Рекомендована тривалість сну для різних
+                    вікових груп та значення регулярного
+                    режиму відпочинку.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="sleep-duration">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- CARD 04 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="biometrics"
+                     data-search="біометричні показники пульс HRV SpO2 дихання">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">БІОМЕТРІЯ</span>
+                    <span class="knowledge-number">04</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-heart">♡</div>
+
+                <h3>Біометричні показники сну</h3>
+
+                <p>
+                    Пульс, HRV, SpO₂ та частота дихання:
+                    які показники можна відстежувати
+                    і що вони означають.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="biometrics">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- CARD 05 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="biometrics"
+                     data-search="HRV варіабельність серцевого ритму мілісекунди">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">HRV</span>
+                    <span class="knowledge-number">05</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-chart">⌁</div>
+
+                <h3>Що таке HRV?</h3>
+
+                <p>
+                    Розбираємося у варіабельності серцевого
+                    ритму та значенні індивідуальної
+                    динаміки цього показника.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="hrv">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- CARD 06 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="lifestyle"
+                     data-search="кофеїн кава енергетики вплив на сон">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">ХАРЧУВАННЯ</span>
+                    <span class="knowledge-number">06</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-coffee">☕</div>
+
+                <h3>Кофеїн та якість сну</h3>
+
+                <p>
+                    Як кава та інші джерела кофеїну
+                    можуть впливати на засинання
+                    і тривалість нічного відпочинку.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="caffeine">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- CARD 07 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="lifestyle"
+                     data-search="стрес психологічний стан сон тривожність">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">ПСИХОЛОГІЯ</span>
+                    <span class="knowledge-number">07</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-brain">✧</div>
+
+                <h3>Стрес та нічний відпочинок</h3>
+
+                <p>
+                    Взаємозв'язок стресу, емоційного стану,
+                    засинання та якості нічного відновлення.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="stress">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- CARD 08 -->
+
+            <article class="knowledge-card"
+                     data-knowledge-card
+                     data-category="lifestyle"
+                     data-search="гігієна сну звички спальня режим світло">
+
+                <div class="knowledge-card-top">
+                    <span class="knowledge-category">ЗДОРОВІ ЗВИЧКИ</span>
+                    <span class="knowledge-number">08</span>
+                </div>
+
+                <div class="knowledge-card-icon icon-sparkle">✦</div>
+
+                <h3>Гігієна здорового сну</h3>
+
+                <p>
+                    Практичні рекомендації щодо освітлення,
+                    температури, режиму та створення
+                    комфортного середовища для сну.
+                </p>
+
+                <button class="knowledge-read"
+                        data-knowledge-open="hygiene">
+                    Читати матеріал <span>→</span>
+                </button>
+
+            </article>
+
+        </div>
+
+        <div class="knowledge-empty" id="knowledgeEmpty" hidden>
+            <span>⌕</span>
+            <h3>Матеріалів не знайдено</h3>
+            <p>Спробуй змінити пошуковий запит або категорію.</p>
+        </div>
+
+        <div class="knowledge-bottom">
+
+            <div class="knowledge-bottom-icon">✧</div>
+
+            <div>
+                <strong>Знання допомагають краще розуміти свій сон.</strong>
+                <span>
+                    Вивчай, аналізуй та формуй здорові звички разом із SleepMetrics.
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- KNOWLEDGE ARTICLE MODAL -->
+
+<dialog class="knowledge-dialog" id="knowledgeDialog">
+
+    <div class="knowledge-dialog-header">
+
+        <span class="knowledge-dialog-label">
+            БІБЛІОТЕКА SLEEPMETRICS
+        </span>
+
+        <button class="knowledge-dialog-close"
+                id="knowledgeDialogClose"
+                aria-label="Закрити">
+            ×
+        </button>
+
+    </div>
+
+    <div class="knowledge-dialog-body" id="knowledgeDialogBody">
+    </div>
+
+    <div class="knowledge-dialog-footer">
+        <span>SleepMetrics — розумний моніторинг сну</span>
+    </div>
+
+</dialog>
+
+
+
+
+
+
+
+
+
+
+
+    </main>
+
+<!-- ==========================================
+     FOOTER — SLEEPMETRICS
+========================================== -->
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-main">
+
+            <!-- BRAND -->
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo-link">
+
+                    <img
+                        src="img/logo2.png"
+                        alt="SleepMetrics"
+                        class="footer-logo"
+                    >
+
+                    <span>SleepMetrics</span>
+
+                </a>
+
+                <p>
+                    Інтелектуальна платформа моніторингу сну,
+                    аналізу біометричних показників
+                    та персоналізованого відновлення.
+                </p>
+
+                <div class="footer-brand-label">
+                    <span></span>
+                    РОЗУМІЙ СВІЙ СОН
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="footer-column">
+
+                <h3>Навігація</h3>
+
+                <a href="#top">Головна</a>
+                <a href="#features">Можливості</a>
+                <a href="#about">Бібліотека знань</a>
+                <a href="#sleep-facts">Цікаве про сон</a>
+
+            </div>
+
+
+            <!-- PLATFORM -->
+
+            <div class="footer-column">
+
+                <h3>Платформа</h3>
+
+                <a href="login.html">Вхід</a>
+                <a href="register.html">Реєстрація</a>
+                <a href="knowledge.html">Матеріали про сон</a>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="footer-column footer-info">
+
+                <h3>SleepMetrics</h3>
+
+                <p>
+                    Твій сон.
+                    Твої показники.
+                    Твоє відновлення.
+                </p>
+
+                <div class="footer-ai-label">
+                    <span>✧</span>
+                    Powered by AI
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+            <div class="footer-copyright">
+                © <span id="footerYear">2026</span> SleepMetrics.
+                Усі права захищені.
+            </div>
+
+            <div class="footer-disclaimer">
+                Інформація платформи має ознайомчий характер
+                і не замінює консультацію лікаря.
+            </div>
+
+            <a href="#top" class="footer-back-top">
+                На початок <span>↑</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+    <!-- JavaScript головної сторінки -->
+    <script src="js/home.js"></script>
+
+</body>
+</html>

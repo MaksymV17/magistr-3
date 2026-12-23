@@ -1,0 +1,802 @@
+
+/* ==========================================
+   AUTHENTICATION — REGISTER PAGE
+========================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #faf8ff;
+    color: #332b43;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+    box-sizing: border-box;
+}
+
+.auth-page button,
+.auth-page input {
+    font: inherit;
+}
+
+/* HEADER */
+
+.auth-header {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 15px 35px;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #eee8f5;
+}
+
+.auth-header-container {
+    max-width: 1300px;
+    min-height: 55px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.auth-brand-logo {
+    width: 49px;
+    height: 49px;
+    object-fit: contain;
+}
+
+.auth-brand > span {
+    color: #8754cb;
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.auth-header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #888092;
+    font-size: 13px;
+}
+
+.auth-header-link {
+    padding: 10px 21px;
+    border: 1px solid #d9c7f0;
+    border-radius: 9px;
+    color: #8958ce;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.auth-header-link:hover {
+    background: #9564d7;
+    border-color: #9564d7;
+    color: #ffffff;
+}
+
+/* MAIN */
+
+.auth-main {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 25px;
+    overflow: hidden;
+}
+
+.auth-background-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.auth-decoration-one {
+    width: 450px;
+    height: 450px;
+    top: -200px;
+    left: -150px;
+    background: radial-gradient(
+        circle,
+        rgba(174, 133, 229, 0.13),
+        transparent 70%
+    );
+}
+
+.auth-decoration-two {
+    width: 500px;
+    height: 500px;
+    right: -200px;
+    bottom: -200px;
+    background: radial-gradient(
+        circle,
+        rgba(183, 145, 232, 0.13),
+        transparent 70%
+    );
+}
+
+/* LAYOUT */
+
+.register-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+    width: 100%;
+    max-width: 1120px;
+}
+
+/* LEFT PANEL */
+
+.register-promo {
+    position: relative;
+    min-height: 660px;
+    display: flex;
+    align-items: center;
+    padding: 55px 45px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #36234f 0%,
+        #60418c 55%,
+        #8059b7 100%
+    );
+    box-shadow: 0 25px 65px rgba(74, 47, 112, 0.18);
+}
+
+.register-promo::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    top: -150px;
+    right: -120px;
+    border-radius: 50%;
+    background: rgba(207, 176, 255, 0.12);
+}
+
+.register-promo::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    bottom: -170px;
+    left: -120px;
+    border-radius: 50%;
+    background: rgba(198, 161, 255, 0.12);
+}
+
+.register-promo-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.register-promo-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d5c0f4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+}
+
+.register-promo-label > span {
+    width: 22px;
+    height: 1px;
+    background: #d2b1ff;
+}
+
+.register-promo h1 {
+    max-width: 450px;
+    margin: 23px 0 17px;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 3.4vw, 45px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.register-promo h1 span {
+    display: block;
+    color: #d5b8ff;
+}
+
+.register-promo-content > p {
+    max-width: 430px;
+    margin: 0;
+    color: #ded2ee;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* MOON VISUAL */
+
+.register-sleep-visual {
+    position: relative;
+    height: 190px;
+    margin: 15px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-moon {
+    position: relative;
+    z-index: 2;
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff8ff, #d8c0ff);
+    box-shadow:
+        0 0 35px rgba(231, 209, 255, 0.4),
+        0 0 85px rgba(220, 184, 255, 0.2);
+    overflow: hidden;
+}
+
+.register-moon-shadow {
+    position: absolute;
+    top: -8px;
+    left: 34px;
+    width: 88px;
+    height: 94px;
+    border-radius: 50%;
+    background: #694a98;
+}
+
+.register-orbit {
+    position: absolute;
+    border: 1px solid rgba(227, 207, 255, 0.24);
+    border-radius: 50%;
+}
+
+.register-orbit-one {
+    width: 170px;
+    height: 170px;
+}
+
+.register-orbit-two {
+    width: 235px;
+    height: 235px;
+    border-style: dashed;
+    opacity: 0.6;
+}
+
+.register-star {
+    position: absolute;
+    color: #f0dfff;
+}
+
+.register-star-one {
+    top: 18px;
+    left: 30%;
+    font-size: 21px;
+}
+
+.register-star-two {
+    top: 38px;
+    right: 27%;
+    font-size: 25px;
+}
+
+.register-star-three {
+    bottom: 20px;
+    right: 32%;
+    font-size: 16px;
+}
+
+.register-wave {
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    width: min(100%, 360px);
+    transform: translateX(-50%);
+    color: #d9c1ff;
+    opacity: 0.8;
+}
+
+/* BENEFITS */
+
+.register-promo-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.register-benefit {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.register-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(230, 211, 255, 0.2);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #e4cfff;
+    font-size: 21px;
+}
+
+.register-benefit strong,
+.register-benefit span {
+    display: block;
+}
+
+.register-benefit strong {
+    margin-bottom: 4px;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.register-benefit div > span {
+    color: #c9b8dc;
+    font-size: 11px;
+}
+
+/* FORM SECTION */
+
+.register-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 455px;
+    padding: 42px 38px;
+    border: 1px solid #eee7f5;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 18px 55px rgba(69, 45, 104, 0.07);
+}
+
+/* FORM HEADING */
+
+.register-card-heading {
+    text-align: center;
+}
+
+.register-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 17px;
+    border-radius: 16px;
+    background: #f1e8ff;
+    color: #9564d7;
+    font-size: 27px;
+}
+
+.register-overline {
+    color: #9564d7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.register-card-heading h2 {
+    margin: 12px 0 9px;
+    color: #302640;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.register-card-heading > p {
+    margin: 0 0 29px;
+    color: #92899d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FORM */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.auth-field > label {
+    color: #494054;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.auth-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.auth-input-wrapper input {
+    width: 100%;
+    height: 52px;
+    padding: 0 95px 0 45px;
+    border: 1px solid #e9e3ef;
+    border-radius: 11px;
+    outline: none;
+    background: #fcfbfe;
+    color: #392e49;
+    font-size: 13px;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+.auth-input-wrapper input:focus {
+    border-color: #a47be0;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(149, 100, 215, 0.09);
+}
+
+.auth-input-wrapper input::placeholder {
+    color: #b2aaba;
+}
+
+.auth-input-icon {
+    position: absolute;
+    left: 16px;
+    z-index: 1;
+    color: #a083c8;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    padding: 6px 0 6px 8px;
+    border: none;
+    background: transparent;
+    color: #9564d7;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #6434a6;
+}
+
+/* PASSWORD STRENGTH */
+
+.password-strength {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.password-strength-bars {
+    display: flex;
+    flex: 1;
+    gap: 5px;
+}
+
+.password-strength-bars span {
+    height: 4px;
+    flex: 1;
+    border-radius: 5px;
+    background: #eee9f2;
+    transition: background 0.2s ease;
+}
+
+.password-strength > span {
+    min-width: 105px;
+    color: #aaa2b3;
+    font-size: 10px;
+    text-align: right;
+}
+
+.password-strength.weak .password-strength-bars span:nth-child(1) {
+    background: #e77d83;
+}
+
+.password-strength.medium .password-strength-bars span:nth-child(-n+2) {
+    background: #e9b75e;
+}
+
+.password-strength.good .password-strength-bars span:nth-child(-n+3) {
+    background: #8d9bdc;
+}
+
+.password-strength.strong .password-strength-bars span {
+    background: #70b89b;
+}
+
+.password-strength.weak > span {
+    color: #d46e75;
+}
+
+.password-strength.medium > span {
+    color: #c08d39;
+}
+
+.password-strength.good > span {
+    color: #7481c1;
+}
+
+.password-strength.strong > span {
+    color: #4d9a7b;
+}
+
+/* BUTTON */
+
+.register-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 2px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #9865db, #7545bd);
+    box-shadow: 0 8px 20px rgba(135, 83, 204, 0.22);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
+}
+
+.register-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(135, 83, 204, 0.3);
+}
+
+.register-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.submit-arrow {
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* MESSAGES */
+
+.auth-message {
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.auth-message[hidden] {
+    display: none;
+}
+
+.auth-error {
+    border: 1px solid #f2d4d7;
+    background: #fff4f4;
+    color: #b94d59;
+}
+
+.auth-success {
+    border: 1px solid #cce9dc;
+    background: #f0fbf5;
+    color: #36835f;
+}
+
+/* FORM NOTE */
+
+.register-form-note {
+    color: #a49cab;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* LOGIN LINK */
+
+.register-login {
+    margin-top: 26px;
+    padding-top: 21px;
+    border-top: 1px solid #f0ebf5;
+    color: #898194;
+    font-size: 12px;
+    text-align: center;
+}
+
+.register-login a {
+    margin-left: 4px;
+    color: #8d5bd0;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-login a:hover {
+    color: #6434a6;
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+.auth-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid #eee8f5;
+    background: #ffffff;
+    color: #a39aaa;
+    font-size: 11px;
+}
+
+.auth-footer > a {
+    color: #8c5bcf;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .register-layout {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 30px;
+    }
+
+    .register-promo {
+        min-height: 620px;
+        padding: 40px 30px;
+    }
+
+    .register-card {
+        padding: 35px 28px;
+    }
+
+    .register-promo h1 {
+        font-size: 35px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .auth-main {
+        padding: 35px 18px 45px;
+    }
+
+    .register-layout {
+        max-width: 500px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .register-promo {
+        min-height: auto;
+        padding: 35px 27px;
+    }
+
+    .register-promo h1 {
+        max-width: 400px;
+        font-size: 34px;
+    }
+
+    .register-sleep-visual {
+        height: 145px;
+        margin: 5px 0;
+    }
+
+    .register-promo-benefits {
+        gap: 15px;
+    }
+
+    .register-card {
+        max-width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .auth-header {
+        padding: 12px 17px;
+    }
+
+    .auth-brand-logo {
+        width: 39px;
+        height: 39px;
+    }
+
+    .auth-brand > span {
+        font-size: 19px;
+    }
+
+    .auth-header-right {
+        gap: 8px;
+        font-size: 10px;
+    }
+
+    .auth-header-link {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .register-promo {
+        padding: 30px 23px;
+        border-radius: 20px;
+    }
+
+    .register-promo h1 {
+        font-size: 30px;
+    }
+
+    .register-promo-content > p {
+        font-size: 12px;
+    }
+
+    .register-promo-label {
+        font-size: 9px;
+    }
+
+    .register-card {
+        padding: 30px 20px;
+        border-radius: 19px;
+    }
+
+    .register-card-heading h2 {
+        font-size: 24px;
+    }
+
+    .auth-footer {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+
+}
+
+/* ==========================================
+ 

@@ -1,0 +1,23 @@
+[
+    { "id": 1, "img": "img/banana.jpg", "title": "Банан", "kcal": "94 ккал", "protein": "1.2 г", "carbs": "22 г", "fat": "0.2 г" },
+    { "id": 2, "img": "img/egg.jpg", "title": "Яйце варене", "kcal": "152 ккал", "protein": "13 г", "carbs": "1.1 г", "fat": "10.6 г" },
+    { "id": 3, "img": "img/coffee.jpg", "title": "Кава натуральна", "kcal": "1.9 ккал", "protein": "0.12 г", "carbs": "0 г", "fat": "0.2 г" },
+    { "id": 4, "img": "img/cucumber.webp", "title": "Огірок", "kcal": "15.8 ккал", "protein": "0.82 г", "carbs": "2.3 г", "fat": "0.18 г" },
+    { "id": 5, "img": "img/apple.jpg", "title": "Вода питна", "kcal": "0 ккал", "protein": "0 г", "carbs": "0 г", "fat": "0 г" },
+    { "id": 6, "img": "img/rice.jpg", "title": "Варена гречка", "kcal": "105 ккал", "protein": "3.4 г", "carbs": "19.9 г", "fat": "0.62 г" },
+    { "id": 7, "img": "img/mandarin.jpg", "title": "Мандарин", "kcal": "56.7 ккал • 100 г", "protein": "0.72 г", "carbs": "12 г", "fat": "0.3 г" },
+    { "id": 8, "img": "img/pomidor.jpg", "title": "Помідор", "kcal": "20 ккал • 100 г", "protein": "0.9 г", "carbs": "3.9 г", "fat": "0.2 г" },
+    { "id": 9, "img": "img/kav-moloko.jpg", "title": "Кава з молоком", "kcal": "12.3 ккал • 100 г", "protein": "0.5 г", "carbs": "1 г", "fat": "0.7 г" },
+    { "id": 10, "img": "img/tea-black.jpg", "title": "Чай чорний", "kcal": "1 ккал • 100 г", "protein": "0 г", "carbs": "0.3 г", "fat": "0 г" },
+    { "id": 11, "img": "img/bread.jpg", "title": "Хліб пшеничний білий", "kcal": "253 ккал • 100 г", "protein": "11 г", "carbs": "48 г", "fat": "4 г" },
+    { "id": 12, "img": "img/cheesee.webp", "title": "Сир твердий", "kcal": "347 ккал • 100 г", "protein": "22.5 г", "carbs": "4.7 г", "fat": "28.5 г" },
+    { "id": 13, "img": "img/fried egg.jpg", "title": "Яйце смажене", "kcal": "175 ккал • 100 г", "protein": "11.1 г", "carbs": "0.7 г", "fat": "12.2 г" },
+    { "id": 14, "img": "img/apple.jpg", "title": "Яблуко", "kcal": "1 ккал • 100 г", "protein": "0 г", "carbs": "0.3 г", "fat": "0 г" },
+    { "id": 15, "img": "img/green-tea.jpg", "title": "Чай зелений", "kcal": "0.4 ккал • 100 г", "protein": "0 г", "carbs": "0.1 г", "fat": "0 г" },
+    { "id": 16, "img": "img/avocado.webp", "title": "Авокадо", "kcal": "159 ккал • 100 г", "protein": "1.6 г", "carbs": "6 г", "fat": "13.1 г" },
+    { "id": 17, "img": "img/bread-black.png", "title": "Хліб чорний", "kcal": "201 ккал • 100 г", "protein": "6.6 г", "carbs": "41 г", "fat": "1.1 г" },
+    { "id": 18, "img": "img/orange.webpp", "title": "Апельсин", "kcal": "49.7 ккал • 100 г", "protein": "0.92 г", "carbs": "11 г", "fat": "0.22 г" },
+    { "id": 19, "img": "img/boiled.jpg", "title": "Філе куряче варене", "kcal": "151 ккал • 100 г", "protein": "29 г", "carbs": "0 г", "fat": "3 г" },
+    { "id": 20, "img": "img/sugar.jpg", "title": "Цукор білий", "kcal": "401 ккал • 100 г", "protein": "0 г", "carbs": "100 г", "fat": "0 г" }
+  ]
+  
